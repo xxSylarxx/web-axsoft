@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti — Digital Agency & Creative Studio</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        handwritten: ['"Caveat"', 'cursive'],
+                    },
+                    colors: {
+                        mint: {
+                            DEFAULT: '#00e599',
+                            dark: '#00c784',
+                            glow: 'rgba(0, 229, 153, 0.45)',
+                        },
+                        darkbg: '#06110f',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #06110f;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .font-handwritten {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Ambient Hero Gradient Background (matching reference render) */
+        .hero-ambient-bg {
+            background: radial-gradient(circle at 75% 38%, #0e2b24 0%, #081a17 40%, #06110f 85%);
+        }
+
+        /* Glassmorphism Navigation */
+        .header-glass {
+            background: rgba(6, 17, 15, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #06110f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #192a25;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00e599;
+        }
+
+        /* Artwork blend styling */
+        .hero-artwork-img {
+            filter: drop-shadow(-10px 20px 30px rgba(0, 0, 0, 0.65));
+            mask-image: linear-gradient(to right, transparent 0%, black 7%, black 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 100%);
+        }
+    </style>
+</head>
+<body class="selection:bg-mint selection:text-black">
+
+    <!-- ========================================================================= -->
+    <!-- 1. HEADER / NAVIGATION BAR -->
+    <!-- ========================================================================= -->
+    <header class="fixed top-0 left-0 right-0 z-50 header-glass border-b border-white/[0.06] transition-all">
+        <!-- Top subtle mint indicator bar on left edge (seen in reference) -->
+        <div class="h-[2px] w-14 bg-mint absolute top-0 left-8 sm:left-14"></div>
+
+        <div class="max-w-[1300px] mx-auto px-6 lg:px-12 h-[76px] flex items-center justify-between">
+            
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-1 group">
+                <span class="text-[25px] font-extrabold tracking-tight text-white group-hover:text-mint transition-colors">
+                    Anti
+                </span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 lg:gap-10 text-[14px] font-medium text-gray-300">
+                <a href="#home" class="text-white hover:text-mint transition-colors">Home</a>
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#services" class="hover:text-white transition-colors">Services</a>
+                <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+                <a href="#blog" class="hover:text-white transition-colors">Blog</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </nav>
+
+            <!-- CTA Button: "Get A Quote →" -->
+            <div class="hidden sm:flex items-center">
+                <button onclick="openQuoteModal()" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-mint hover:bg-mint-dark text-black font-semibold text-[13px] tracking-wide shadow-[0_0_22px_rgba(0,229,153,0.35)] hover:shadow-[0_0_30px_rgba(0,229,153,0.55)] hover:scale-[1.02] transition-all duration-300 active:scale-95">
+                    <span>Get A Quote</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white p-2 focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-3 pb-6 bg-[#06110f]/95 backdrop-blur-xl border-b border-white/10 space-y-3">
+            <a href="#home" class="block text-gray-300 hover:text-mint font-medium text-sm py-1">Home</a>
+            <a href="#about" class="block text-gray-300 hover:text-mint font-medium text-sm py-1">About</a>
+            <a href="#services" class="block text-gray-300 hover:text-mint font-medium text-sm py-1">Services</a>
+            <a href="#portfolio" class="block text-gray-300 hover:text-mint font-medium text-sm py-1">Portfolio</a>
+            <a href="#blog" class="block text-gray-300 hover:text-mint font-medium text-sm py-1">Blog</a>
+            <a href="#contact" class="block text-gray-300 hover:text-mint font-medium text-sm py-1">Contact</a>
+            <div class="pt-2">
+                <button onclick="openQuoteModal()" class="w-full justify-center inline-flex items-center gap-2 px-6 py-3 rounded-full bg-mint text-black font-semibold text-sm">
+                    <span>Get A Quote</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ========================================================================= -->
+    <!-- 2. HERO SECTION (Dark Atmospheric Scene) -->
+    <!-- ========================================================================= -->
+    <section id="home" class="relative pt-28 pb-20 md:pt-36 md:pb-28 hero-ambient-bg overflow-hidden min-h-[640px] flex items-center">
+        
+        <div class="max-w-[1300px] mx-auto px-6 lg:px-12 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+                
+                <!-- Left Column: Copy & Actions (col-span 6) -->
+                <div class="lg:col-span-6 space-y-6 z-20">
+                    
+                    <!-- Tagline: Ideas • Design • Technology -->
+                    <div class="inline-flex items-center gap-2 text-gray-400 text-[13px] font-medium tracking-wide">
+                        <span>Ideas</span>
+                        <span class="text-gray-500">•</span>
+                        <span>Design</span>
+                        <span class="text-gray-500">•</span>
+                        <span>Technology</span>
+                    </div>
+
+                    <!-- Main Headline: We Build Digital Experiences That Make an Impact. -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-tight leading-[1.12]">
+                        We Build Digital<br>
+                        Experiences That<br>
+                        <span class="text-mint">Make an Impact.</span>
+                    </h1>
+
+                    <!-- Paragraph description -->
+                    <p class="text-gray-400 text-[14px] sm:text-[15px] max-w-[460px] leading-relaxed">
+                        At Anti, we turn your ideas into powerful digital solutions. From stunning websites to scalable platforms, we help brands grow, stand out and succeed online.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-wrap items-center gap-5 pt-2">
+                        <!-- Primary Button: Get Started → -->
+                        <a href="#services" class="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-mint hover:bg-mint-dark text-black font-bold text-[14px] tracking-wide shadow-[0_0_20px_rgba(0,229,153,0.35)] hover:shadow-[0_0_28px_rgba(0,229,153,0.55)] hover:scale-[1.02] transition-all duration-300">
+                            <span>Get Started</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+                        </a>
+
+                        <!-- Secondary Button: (▷) Watch Our Video -->
+                        <button onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group inline-flex items-center gap-3 text-white hover:text-mint transition-colors py-2 px-1">
+                            <span class="w-9 h-9 rounded-full border border-gray-400/60 group-hover:border-mint group-hover:bg-mint/10 flex items-center justify-center transition-all duration-300">
+                                <i data-lucide="play" class="w-3.5 h-3.5 text-white group-hover:text-mint fill-current ml-0.5 transition-colors"></i>
+                            </span>
+                            <span class="text-[14px] font-medium tracking-wide">Watch Our Video</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Visual Artwork (col-span 6) -->
+                <div class="lg:col-span-6 relative mt-4 lg:mt-0 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-[580px]">
+                        
+                        <!-- The Exact Visual Artwork from the Reference Design -->
+                        <div class="relative rounded-2xl overflow-hidden">
+                            <img src="assets/images/hero-artwork.png" 
+                                 alt="Anti Studio 3D Scene - Laptop, Plant & Desk" 
+                                 class="w-full h-auto object-contain hero-artwork-img transform hover:scale-[1.01] transition-transform duration-500">
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Optional subtle bottom divider / gradient blend to next section -->
+        <div class="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-b from-transparent to-[#ffffff] pointer-events-none opacity-0"></div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 3. SERVICES SECTION ("What We Do" - Crisp White Background) -->
+    <!-- ========================================================================= -->
+    <section id="services" class="py-24 md:py-28 bg-[#ffffff] text-gray-950">
+        <div class="max-w-[1300px] mx-auto px-6 lg:px-12">
+            
+            <!-- Section Header (2 Columns: Title Left, Paragraph Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-14 lg:mb-16">
+                <!-- Left Title -->
+                <div class="lg:col-span-7 space-y-3">
+                    <span class="text-[#00a86b] font-semibold text-[13px] tracking-normal block">
+                        What We Do
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0f172a] tracking-tight leading-[1.15]">
+                        Premium Digital Solutions<br class="hidden sm:inline">
+                        for Modern Businesses.
+                    </h2>
+                </div>
+
+                <!-- Right Description Paragraph -->
+                <div class="lg:col-span-5 lg:pt-6 flex lg:justify-end">
+                    <p class="text-[#4b5563] text-[14px] sm:text-[15px] leading-[1.68] max-w-[420px]">
+                        We specialize in creating clean, modern and high-performing digital products that help brands grow, engage customers and achieve their business goals.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4 Clean Services Cards (Exact Minimalist Layout from Reference) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1: Website Design & Development -->
+                <div class="bg-[#fbfcfd] hover:bg-white rounded-[24px] p-8 border border-gray-100/90 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <!-- Icon (Pastel Mint Circle) -->
+                        <div class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-[#e6fbf4] text-[#00b87a] flex items-center justify-center mb-7">
+                            <svg class="w-6 h-6 stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="18" height="14" x="3" y="4" rx="2" />
+                                <path d="m9 10-2 2 2 2" />
+                                <path d="m15 10 2 2-2 2" />
+                            </svg>
+                        </div>
+                        <h3 class="text-[17px] font-bold text-[#0f172a] mb-3 leading-snug">
+                            Website Design<br>&amp; Development
+                        </h3>
+                        <p class="text-[#6b7280] text-[13px] leading-relaxed">
+                            Fast, secure &amp; scalable<br>web solutions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: UI/UX Design -->
+                <div class="bg-[#fbfcfd] hover:bg-white rounded-[24px] p-8 border border-gray-100/90 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <!-- Icon (Pastel Blue Circle) -->
+                        <div class="w-[52px] h-[52px] rounded-full bg-[#ebf3fe] text-[#2563eb] flex items-center justify-center mb-7">
+                            <svg class="w-6 h-6 stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 3a9 9 0 0 1 9 9" />
+                                <path d="M12 12V3" />
+                                <path d="M12 12l6.36 6.36" />
+                            </svg>
+                        </div>
+                        <h3 class="text-[17px] font-bold text-[#0f172a] mb-3 leading-snug">
+                            UI/UX Design
+                        </h3>
+                        <p class="text-[#6b7280] text-[13px] leading-relaxed">
+                            Beautiful design.<br>Better experience.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Branding & Identity -->
+                <div class="bg-[#fbfcfd] hover:bg-white rounded-[24px] p-8 border border-gray-100/90 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <!-- Icon (Pastel Peach/Orange Circle) -->
+                        <div class="w-[52px] h-[52px] rounded-full bg-[#fef2e8] text-[#ea580c] flex items-center justify-center mb-7">
+                            <svg class="w-6 h-6 stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" />
+                                <path d="M7 7h.01" />
+                            </svg>
+                        </div>
+                        <h3 class="text-[17px] font-bold text-[#0f172a] mb-3 leading-snug">
+                            Branding &amp; Identity
+                        </h3>
+                        <p class="text-[#6b7280] text-[13px] leading-relaxed">
+                            Build a brand that<br>stands out.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Digital Marketing -->
+                <div class="bg-[#fbfcfd] hover:bg-white rounded-[24px] p-8 border border-gray-100/90 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <!-- Icon (Pastel Purple/Lavender Circle) -->
+                        <div class="w-[52px] h-[52px] rounded-full bg-[#f3e8ff] text-[#9333ea] flex items-center justify-center mb-7">
+                            <svg class="w-6 h-6 stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <ellipse cx="12" cy="12" rx="4" ry="9" transform="rotate(45 12 12)" />
+                                <ellipse cx="12" cy="12" rx="4" ry="9" transform="rotate(-45 12 12)" />
+                                <circle cx="12" cy="12" r="2" />
+                            </svg>
+                        </div>
+                        <h3 class="text-[17px] font-bold text-[#0f172a] mb-3 leading-snug">
+                            Digital Marketing
+                        </h3>
+                        <p class="text-[#6b7280] text-[13px] leading-relaxed">
+                            More visibility.<br>More growth.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 4. PORTFOLIO SECTION ("Our Work" - Interactive Project Slider) -->
+    <!-- ========================================================================= -->
+    <section id="portfolio" class="py-24 md:py-32 bg-[#011614] text-white relative overflow-hidden" style="background: radial-gradient(circle at 75% 45%, #032b27 0%, #011a18 45%, #011211 100%);">
+        
+        <div class="max-w-[1300px] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Left: Info & Button (col-span 5) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-mint font-semibold text-[13px] tracking-normal block">
+                        Our Work
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-white tracking-tight leading-[1.15]">
+                        Featured Projects<br class="hidden sm:inline">
+                        That Speak for Us.
+                    </h2>
+                    <p class="text-[#9ca3af] text-[14px] sm:text-[15px] leading-relaxed max-w-[420px]">
+                        Explore some of our latest work and see how we turn ideas into powerful digital experiences for real businesses.
+                    </p>
+                    <div class="pt-2">
+                        <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-mint/80 text-mint hover:bg-mint hover:text-black font-semibold text-[13px] tracking-wide transition-all duration-300">
+                            <span>View All Projects</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.2]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Multi-Device Showcase (col-span 7) -->
+                <div class="lg:col-span-7 relative">
+                    
+                    <!-- Slider Container -->
+                    <div class="relative w-full max-w-[620px] mx-auto">
+                        
+                        <!-- Slide 1: Modern Living Redefined (Exact Reference Artwork) -->
+                        <div id="portfolio-slide-1" class="portfolio-slide transition-opacity duration-500 block">
+                            <div class="relative rounded-2xl overflow-hidden">
+                                <img src="assets/images/portfolio-devices.png" 
+                                     alt="Modern Living Redefined Multi-Device Showcase" 
+                                     class="w-full h-auto object-contain filter drop-shadow-2xl">
+                            </div>
+                        </div>
+
+                        <!-- Slide 2: FinTech & SaaS Platform -->
+                        <div id="portfolio-slide-2" class="portfolio-slide transition-opacity duration-500 hidden">
+                            <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-[#091519] p-5 shadow-2xl">
+                                <div class="aspect-[16/10] rounded-xl overflow-hidden relative bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80');">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 p-6 flex flex-col justify-end">
+                                        <span class="text-xs font-semibold text-mint uppercase tracking-wider mb-1">Fintech &amp; Banking</span>
+                                        <h3 class="text-2xl font-bold text-white mb-1">Nova Wealth Management</h3>
+                                        <p class="text-xs text-gray-300 max-w-sm">Next-generation financial analytics and crypto management dashboard.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3: Luxury eCommerce -->
+                        <div id="portfolio-slide-3" class="portfolio-slide transition-opacity duration-500 hidden">
+                            <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-[#091519] p-5 shadow-2xl">
+                                <div class="aspect-[16/10] rounded-xl overflow-hidden relative bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80');">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 p-6 flex flex-col justify-end">
+                                        <span class="text-xs font-semibold text-mint uppercase tracking-wider mb-1">eCommerce &amp; Retail</span>
+                                        <h3 class="text-2xl font-bold text-white mb-1">Aura Minimalist Living</h3>
+                                        <p class="text-xs text-gray-300 max-w-sm">Direct-to-consumer lifestyle brand with headless Shopify architecture.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slider Pagination Numbers & Arrow Controls (Bottom Right) -->
+                        <div class="flex items-center justify-end gap-5 mt-4 text-xs font-mono select-none">
+                            <!-- Indicator Numbers -->
+                            <div class="flex items-center gap-3">
+                                <button onclick="goToSlide(1)" id="slide-num-1" class="text-mint font-bold border-b border-mint pb-0.5 transition-colors">01</button>
+                                <button onclick="goToSlide(2)" id="slide-num-2" class="text-gray-500 hover:text-white transition-colors">02</button>
+                                <button onclick="goToSlide(3)" id="slide-num-3" class="text-gray-500 hover:text-white transition-colors">03</button>
+                            </div>
+
+                            <!-- Circular Navigation Arrows (←) (→) -->
+                            <div class="flex items-center gap-2">
+                                <button onclick="prevSlide()" class="w-7 h-7 rounded-full border border-gray-600 hover:border-mint hover:text-mint flex items-center justify-center text-gray-400 transition-colors" aria-label="Previous Project">
+                                    <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="nextSlide()" class="w-7 h-7 rounded-full border border-gray-600 hover:border-mint hover:text-mint flex items-center justify-center text-gray-400 transition-colors" aria-label="Next Project">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 5. ABOUT SECTION ("About Anti" - Crisp White Background) -->
+    <!-- ========================================================================= -->
+    <section id="about" class="py-24 md:py-32 bg-[#ffffff] text-gray-950 relative">
+        <div class="max-w-[1300px] mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+                
+                <!-- Left: Studio Desk Photo with Angled Cut & Handwritten Note (col-span 6) -->
+                <div class="lg:col-span-6 flex justify-center lg:justify-start">
+                    <div class="relative w-full max-w-[520px]">
+                        <!-- Exact Workspace Artwork with Angled Cut & Handwritten Partner Note -->
+                        <img src="assets/images/about-workspace.png" 
+                             alt="About Anti - Creative Workspace & Digital Partner" 
+                             class="w-full h-auto object-contain filter drop-shadow-sm select-none">
+                    </div>
+                </div>
+
+                <!-- Right: About Copy & Metrics Counters (col-span 6) -->
+                <div class="lg:col-span-6 space-y-6 lg:pl-4">
+                    <span class="text-[#008f5a] font-semibold text-[13px] tracking-normal block">
+                        About Anti
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0f172a] tracking-tight leading-[1.16]">
+                        Designing Tomorrow's<br class="hidden sm:inline">
+                        Digital World, Today.
+                    </h2>
+                    <p class="text-[#4b5563] text-[14px] sm:text-[15px] leading-[1.68] max-w-[460px]">
+                        Anti is a creative digital agency focused on delivering innovative, user-centric solutions. We combine strategy, design and technology to help businesses thrive in the digital era.
+                    </p>
+
+                    <!-- Stats Counter Row with Vertical Divider Lines -->
+                    <div class="flex items-center gap-6 sm:gap-8 pt-8 border-t border-gray-100 max-w-[480px]">
+                        <div>
+                            <div class="text-3xl sm:text-[38px] font-extrabold text-[#0f172a] tracking-tight leading-none mb-1.5">250+</div>
+                            <div class="text-[12px] sm:text-[13px] text-[#6b7280] font-medium leading-tight">Projects Completed</div>
+                        </div>
+
+                        <!-- Divider 1 -->
+                        <div class="w-[1px] h-10 bg-gray-200"></div>
+
+                        <div>
+                            <div class="text-3xl sm:text-[38px] font-extrabold text-[#0f172a] tracking-tight leading-none mb-1.5">150+</div>
+                            <div class="text-[12px] sm:text-[13px] text-[#6b7280] font-medium leading-tight">Happy Clients</div>
+                        </div>
+
+                        <!-- Divider 2 -->
+                        <div class="w-[1px] h-10 bg-gray-200"></div>
+
+                        <div>
+                            <div class="text-3xl sm:text-[38px] font-extrabold text-[#0f172a] tracking-tight leading-none mb-1.5">5+</div>
+                            <div class="text-[12px] sm:text-[13px] text-[#6b7280] font-medium leading-tight">Years of Experience</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 6. CALL TO ACTION BANNER ("Let's Build Something Great Together") -->
+    <!-- ========================================================================= -->
+    <section id="contact" class="relative py-24 md:py-32 bg-[#081216] text-white overflow-hidden">
+        
+        <!-- Background Architecture Image with Warm Lights -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80" 
+                 alt="Modern glass architecture" 
+                 class="w-full h-full object-cover opacity-25 filter contrast-125">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#081216] via-[#081216]/85 to-transparent"></div>
+        </div>
+
+        <div class="max-w-[1300px] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Left: Headline & Button (col-span 7) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <h2 class="text-3xl sm:text-4xl lg:text-[48px] font-extrabold tracking-tight text-white leading-[1.18]">
+                        Let's Build Something<br>
+                        Great Together.
+                    </h2>
+                    <p class="text-gray-400 text-base sm:text-lg max-w-md leading-relaxed">
+                        Have a project in mind? Let's talk about how we can bring your vision to life.
+                    </p>
+                    <div class="pt-2">
+                        <button onclick="openQuoteModal()" class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-mint hover:bg-mint-dark text-black font-bold text-sm tracking-wide shadow-[0_0_22px_rgba(0,229,153,0.4)] hover:shadow-[0_0_30px_rgba(0,229,153,0.6)] hover:scale-[1.03] transition-all duration-300">
+                            <span>Get a Free Quote</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Handwritten Text & Watch Intro Button (col-span 5) -->
+                <div class="lg:col-span-5 flex flex-col items-start lg:items-end justify-center space-y-6 mt-8 lg:mt-0">
+                    <!-- Handwritten Annotation: "Your success is our mission" -->
+                    <div class="font-handwritten text-2xl sm:text-3xl text-gray-300 text-left lg:text-right select-none">
+                        Your success<br>
+                        <span class="text-mint font-bold underline decoration-wavy decoration-mint/40">is our mission</span>
+                    </div>
+
+                    <!-- Watch Intro Video Button -->
+                    <button onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group inline-flex items-center gap-3 text-gray-300 hover:text-white transition-colors">
+                        <span class="w-12 h-12 rounded-full border border-gray-600 group-hover:border-mint group-hover:bg-mint/10 flex items-center justify-center transition-all duration-300">
+                            <i data-lucide="play" class="w-5 h-5 text-white group-hover:text-mint fill-current ml-0.5 transition-colors"></i>
+                        </span>
+                        <span class="text-base font-semibold tracking-wide">Watch Intro</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 7. FOOTER -->
+    <!-- ========================================================================= -->
+    <footer class="bg-[#04090b] border-t border-white/5 py-12 text-gray-400 text-sm">
+        <div class="max-w-[1300px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <span class="text-xl font-bold tracking-tight text-white">
+                    Anti
+                </span>
+                <span class="text-gray-700">|</span>
+                <span>&copy; <?php echo date('Y'); ?> Anti Digital Agency. All rights reserved.</span>
+            </div>
+
+            <!-- Footer Links -->
+            <div class="flex items-center gap-6 text-gray-400 text-xs sm:text-sm">
+                <a href="#home" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#services" class="hover:text-white transition-colors">Terms of Service</a>
+                <a href="#contact" class="hover:text-white transition-colors">Careers</a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex items-center gap-3">
+                <a href="#" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-mint hover:bg-white/10 transition-colors" aria-label="Twitter">
+                    <i data-lucide="twitter" class="w-4 h-4"></i>
+                </a>
+                <a href="#" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-mint hover:bg-white/10 transition-colors" aria-label="LinkedIn">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                </a>
+                <a href="#" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-mint hover:bg-white/10 transition-colors" aria-label="Instagram">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ========================================================================= -->
+    <!-- MODAL: GET A QUOTE -->
+    <!-- ========================================================================= -->
+    <div id="quote-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#0b161b] border border-white/10 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative text-white shadow-2xl">
+            <button onclick="closeQuoteModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white p-1">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <span class="text-mint text-xs font-bold uppercase tracking-wider">Start A Project</span>
+            <h3 class="text-2xl font-bold mt-1 mb-2">Get Your Free Quote</h3>
+            <p class="text-gray-400 text-sm mb-6">Tell us about your project and we'll get back to you within 24 hours.</p>
+
+            <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">Your Name</label>
+                    <input type="text" required placeholder="Alex Morgan" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-mint transition-colors">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">Email Address</label>
+                    <input type="email" required placeholder="alex@company.com" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-mint transition-colors">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">Service Needed</label>
+                    <select class="w-full px-4 py-3 rounded-xl bg-[#0e1c22] border border-white/10 text-white text-sm focus:outline-none focus:border-mint transition-colors">
+                        <option>Website Design &amp; Development</option>
+                        <option>UI/UX Design</option>
+                        <option>Branding &amp; Identity</option>
+                        <option>Digital Marketing</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">Project Details</label>
+                    <textarea rows="3" placeholder="Tell us about goals, budget, or timelines..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-mint transition-colors"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-full bg-mint text-black font-bold text-sm hover:bg-mint-dark transition-colors shadow-[0_0_20px_rgba(0,229,153,0.35)] mt-2">
+                    Send Request →
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- MODAL: VIDEO PLAYER -->
+    <!-- ========================================================================= -->
+    <div id="video-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="relative w-full max-w-4xl aspect-video bg-black rounded-2xl overflow-hidden border border-white/15">
+            <button onclick="closeVideoModal()" class="absolute top-4 right-4 z-10 text-white hover:text-mint p-2 bg-black/60 rounded-full">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <iframe id="video-frame" class="w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- JAVASCRIPT CONTROLLERS -->
+    <!-- ========================================================================= -->
+    <script>
+        // Lucide Icons initialization
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Quote modal controls
+        function openQuoteModal() {
+            document.getElementById('quote-modal').classList.remove('hidden');
+        }
+        function closeQuoteModal() {
+            document.getElementById('quote-modal').classList.add('hidden');
+        }
+
+        // Video modal controls
+        function openVideoModal(url) {
+            const modal = document.getElementById('video-modal');
+            const iframe = document.getElementById('video-frame');
+            iframe.src = url + '?autoplay=1';
+            modal.classList.remove('hidden');
+        }
+        function closeVideoModal() {
+            const modal = document.getElementById('video-modal');
+            const iframe = document.getElementById('video-frame');
+            iframe.src = '';
+            modal.classList.add('hidden');
+        }
+
+        // Portfolio Slider controls
+        let currentSlide = 1;
+        const totalSlides = 3;
+
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            for (let i = 1; i <= totalSlides; i++) {
+                const slide = document.getElementById(`portfolio-slide-${i}`);
+                const num = document.getElementById(`slide-num-${i}`);
+                if (slide && num) {
+                    if (i === currentSlide) {
+                        slide.classList.remove('hidden');
+                        slide.classList.add('block');
+                        num.classList.add('text-mint', 'font-bold', 'border-b', 'border-mint');
+                        num.classList.remove('text-gray-500');
+                    } else {
+                        slide.classList.add('hidden');
+                        slide.classList.remove('block');
+                        num.classList.remove('text-mint', 'font-bold', 'border-b', 'border-mint');
+                        num.classList.add('text-gray-500');
+                    }
+                }
+            }
+        }
+
+        function nextSlide() {
+            let next = currentSlide + 1;
+            if (next > totalSlides) next = 1;
+            goToSlide(next);
+        }
+
+        function prevSlide() {
+            let prev = currentSlide - 1;
+            if (prev < 1) prev = totalSlides;
+            goToSlide(prev);
+        }
+
+        // Form submit feedback
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('¡Gracias por contactarnos! Nos pondremos en contacto contigo pronto.');
+            closeQuoteModal();
+        }
+
+        // Escape key to close modals
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeQuoteModal();
+                closeVideoModal();
+            }
+        });
+    </script>
+</body>
+</html>
