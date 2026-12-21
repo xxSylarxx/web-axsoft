@@ -68,6 +68,19 @@
             background-repeat: no-repeat;
         }
 
+        /* Móvil: el degradado protege el texto de arriba hacia abajo */
+        @media (max-width: 1023px) {
+            .hero-ambient-bg {
+                background-image:
+                    linear-gradient(to bottom, #06110f 0%, rgba(6, 17, 15, 0.92) 55%, rgba(6, 17, 15, 0.55) 100%),
+                    url('assets/images/hero-scene-laptop.jpg');
+                background-position: center bottom;
+            }
+        }
+
+        p, li { text-wrap: pretty; }
+        h1, h2, h3 { text-wrap: balance; }
+
         /* Glassmorphism Navigation */
         .header-glass {
             background: rgba(6, 17, 15, 0.88);
@@ -126,70 +139,51 @@
                 <!-- Left Column: Copy & Actions (col-span 6) -->
                 <div class="lg:col-span-6 space-y-6 z-20">
                     
-                    <!-- Tagline: Estrategia • Desarrollo • Tecnología -->
-                    <div class="inline-flex items-center gap-2 text-gray-400 text-[13px] font-medium tracking-wide">
-                        <span class="text-mint font-semibold">AxSoft SYSTEM</span>
-                        <span class="text-gray-600">•</span>
-                        <span>Desarrollo Web</span>
-                        <span class="text-gray-600">•</span>
-                        <span>Facturación & Cloud</span>
-                    </div>
-
                     <!-- Main Headline -->
-                    <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.14]">
-                        Impulsando Negocios<br>
-                        con Tecnología y<br>
-                        <span class="text-mint">Soluciones Digitales.</span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.14] text-balance">
+                        Web, tienda virtual y facturación SUNAT <span class="text-mint">con un solo proveedor.</span>
                     </h1>
 
                     <!-- Paragraph description -->
-                    <p class="text-gray-300 text-[14px] sm:text-[15px] max-w-[480px] leading-relaxed">
-                        En <strong>AxSoft SYSTEM</strong>, te llevamos al mundo digital y consolidamos tu marca. Creamos páginas web de alto impacto, tiendas virtuales, facturación electrónica y sistemas cloud para acelerar el crecimiento de tu empresa.
+                    <p class="text-gray-300 text-base max-w-[480px] leading-relaxed">
+                        En <strong>AxSoft SYSTEM</strong> creamos páginas web, tiendas virtuales, facturación electrónica y correos corporativos para que tu negocio venda y facture en línea.
                     </p>
 
                     <!-- CTAs -->
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <!-- Primary Button: Empezar con WhatsApp -->
-                        <a href="https://wa.me/51957399289?text=Hola%20AxSoft,%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" class="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-mint hover:bg-mint-dark text-black font-bold text-[14px] tracking-wide shadow-[0_0_20px_rgba(0,229,153,0.35)] hover:shadow-[0_0_28px_rgba(0,229,153,0.55)] hover:scale-[1.02] transition-all duration-300">
-                            <span>Empezar Ahora</span>
-                            <i data-lucide="message-circle" class="w-4 h-4 stroke-[2.5]"></i>
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-2">
+                        <!-- Primary Button: Escribir por WhatsApp -->
+                        <a href="https://wa.me/51957399289?text=Hola%20AxSoft,%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp (se abre en una pestaña nueva)" class="inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-mint hover:bg-mint-dark text-black font-bold text-[14px] tracking-wide shadow-[0_8px_24px_rgba(0,229,153,0.25)] hover:-translate-y-0.5 transition-[background-color,transform] duration-200 motion-reduce:transition-none motion-reduce:hover:transform-none">
+                            <span>Escribir por WhatsApp</span>
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="w-4 h-4"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                         </a>
 
                         <!-- Secondary Button: Ver Servicios -->
-                        <a href="#services" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 hover:border-mint text-white hover:text-mint font-medium text-[14px] transition-colors">
+                        <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full border border-white/20 hover:border-mint text-white hover:text-mint font-medium text-[14px] transition-colors">
                             <span>Ver Servicios</span>
                             <i data-lucide="arrow-down" class="w-4 h-4"></i>
                         </a>
                     </div>
 
-                    <!-- Quick Highlights Badges -->
-                    <div class="pt-4 flex flex-wrap items-center gap-6 text-xs text-gray-400">
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-mint"></i>
-                            <span>Atención Inmediata</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-mint"></i>
-                            <span>Diseños 100% Adaptables</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-mint"></i>
-                            <span>Soporte Garantizado</span>
-                        </div>
-                    </div>
+                    <!-- Servicios -->
+                    <ul class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-mint" aria-hidden="true"></i>
+                            <span>Páginas web y tiendas virtuales</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-mint" aria-hidden="true"></i>
+                            <span>Facturación electrónica SUNAT</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-mint" aria-hidden="true"></i>
+                            <span>Correos corporativos</span>
+                        </li>
+                    </ul>
 
                 </div>
 
                 <!-- Right Column: Natural Spacing for Background Laptop Scene -->
                 <div class="lg:col-span-6 min-h-[320px] sm:min-h-[420px] lg:min-h-[520px] relative mt-4 lg:mt-0 flex items-end justify-end">
-                    <!-- Subtle tagline overlay matching reference image bottom-right -->
-                    <div class="hidden sm:flex flex-col items-end text-right space-y-1 p-4 pb-2 text-xs text-gray-400 font-medium">
-                        <span class="text-white font-semibold tracking-wide">Tu Visión • Nuestra Tecnología</span>
-                        <div class="flex items-center gap-1.5 text-mint font-bold">
-                            <span>Resultados Reales</span>
-                            <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
-                        </div>
-                    </div>
                 </div>
 
             </div>
@@ -207,7 +201,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-14 lg:mb-16">
                 <!-- Left Title -->
                 <div class="lg:col-span-7 space-y-3">
-                    <span class="text-[#00a86b] font-semibold text-[13px] tracking-normal block uppercase">
+                    <span class="text-[#047857] font-semibold text-[13px] tracking-normal block uppercase">
                         Nuestros Servicios
                     </span>
                     <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0f172a] tracking-tight leading-[1.15]">
@@ -234,7 +228,7 @@
                             <i data-lucide="layout" class="w-6 h-6 stroke-[2]"></i>
                         </div>
                         <h3 class="text-[18px] font-bold text-[#0f172a] mb-3 leading-snug">
-                            <a href="paginas-web.php" class="hover:text-[#00a86b] transition-colors">
+                            <a href="paginas-web.php" class="hover:text-[#047857] transition-colors">
                                 Páginas Web<br>Corporativas
                             </a>
                         </h3>
@@ -243,7 +237,7 @@
                         </p>
                     </div>
                     <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
-                        <a href="paginas-web.php" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00a86b] hover:text-[#007e50] transition-colors">
+                        <a href="paginas-web.php" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857] hover:text-[#065f46] transition-colors">
                             <span>Ver detalles</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </a>
@@ -282,11 +276,11 @@
                 <!-- Card 3: Facturación Electrónica & Software -->
                 <div class="bg-[#fbfcfd] hover:bg-white rounded-[24px] p-8 border border-gray-100/90 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
                     <div>
-                        <div class="w-[52px] h-[52px] rounded-full bg-[#fef2e8] text-[#ea580c] flex items-center justify-center mb-7 group-hover:scale-110 transition-transform">
+                        <div class="w-[52px] h-[52px] rounded-full bg-[#fef2e8] text-[#c2410c] flex items-center justify-center mb-7 group-hover:scale-110 transition-transform">
                             <i data-lucide="receipt" class="w-6 h-6 stroke-[2]"></i>
                         </div>
                         <h3 class="text-[18px] font-bold text-[#0f172a] mb-3 leading-snug">
-                            <a href="facturacion-electronica.php" class="hover:text-[#ea580c] transition-colors">
+                            <a href="facturacion-electronica.php" class="hover:text-[#c2410c] transition-colors">
                                 Facturación Electrónica<br>&amp; Software Web
                             </a>
                         </h3>
@@ -295,7 +289,7 @@
                         </p>
                     </div>
                     <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
-                        <a href="facturacion-electronica.php" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#ea580c] hover:text-[#c2410c] transition-colors">
+                        <a href="facturacion-electronica.php" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#c2410c] hover:text-[#9a3412] transition-colors">
                             <span>Ver detalles</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </a>
@@ -340,7 +334,7 @@
     <!-- ========================================================================= -->
     <!-- 4. POR QUÉ ELEGIRNOS ("¿Por qué confiar en Nosotros?") -->
     <!-- ========================================================================= -->
-    <section id="confianza" class="py-24 md:py-32 bg-[#021513] text-white relative overflow-hidden" style="background: radial-gradient(circle at 75% 45%, #052a25 0%, #021a17 45%, #011210 100%);">
+    <!-- <section id="confianza" class="py-24 md:py-32 bg-[#021513] text-white relative overflow-hidden" style="background: radial-gradient(circle at 75% 45%, #052a25 0%, #021a17 45%, #011210 100%);">
         
         <div class="max-w-[1300px] mx-auto px-6 lg:px-12 relative z-10">
             
@@ -351,44 +345,38 @@
                 <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-white tracking-tight leading-[1.15]">
                     Construimos Confianza y Resultados para tu Negocio
                 </h2>
-                <p class="text-[#9ca3af] text-[14px] sm:text-[15px] leading-relaxed">
+                <p class="text-gray-300 text-[14px] sm:text-[15px] leading-relaxed">
                     Descubre las razones que nos destacan y convierten nuestra propuesta en tu mejor alternativa digital.
                 </p>
             </div>
-
-            <!-- 4 Pillars Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 
-                <!-- Pillar 01 -->
+             
                 <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-7 hover:border-mint/50 transition-all duration-300 relative group">
-                    <span class="text-3xl font-extrabold text-mint/40 group-hover:text-mint transition-colors font-mono block mb-4">01</span>
+                    <span class="text-3xl font-extrabold text-mint/70 group-hover:text-mint transition-colors font-mono block mb-4">01</span>
                     <h3 class="text-lg font-bold text-white mb-2">Enfoque Estratégico</h3>
                     <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
                         Adoptamos un enfoque estratégico, diseñando soluciones digitales y arquitecturas que respaldan tus metas comerciales a largo plazo.
                     </p>
                 </div>
-
-                <!-- Pillar 02 -->
                 <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-7 hover:border-mint/50 transition-all duration-300 relative group">
-                    <span class="text-3xl font-extrabold text-mint/40 group-hover:text-mint transition-colors font-mono block mb-4">02</span>
+                    <span class="text-3xl font-extrabold text-mint/70 group-hover:text-mint transition-colors font-mono block mb-4">02</span>
                     <h3 class="text-lg font-bold text-white mb-2">Compromiso Total</h3>
                     <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
                         Nos comprometemos a escuchar tus requerimientos, resolver tus consultas y colaborar hombro a hombro para alcanzar tus metas digitales.
                     </p>
                 </div>
 
-                <!-- Pillar 03 -->
                 <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-7 hover:border-mint/50 transition-all duration-300 relative group">
-                    <span class="text-3xl font-extrabold text-mint/40 group-hover:text-mint transition-colors font-mono block mb-4">03</span>
+                    <span class="text-3xl font-extrabold text-mint/70 group-hover:text-mint transition-colors font-mono block mb-4">03</span>
                     <h3 class="text-lg font-bold text-white mb-2">Transparencia Absoluta</h3>
                     <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
                         Te mantenemos al tanto en cada etapa del desarrollo, asegurándonos de que tu visión y necesidades estén presentes en cada detalle.
                     </p>
                 </div>
 
-                <!-- Pillar 04 -->
                 <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-7 hover:border-mint/50 transition-all duration-300 relative group">
-                    <span class="text-3xl font-extrabold text-mint/40 group-hover:text-mint transition-colors font-mono block mb-4">04</span>
+                    <span class="text-3xl font-extrabold text-mint/70 group-hover:text-mint transition-colors font-mono block mb-4">04</span>
                     <h3 class="text-lg font-bold text-white mb-2">Soporte Continuo</h3>
                     <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
                         Acompañamiento y soporte técnico para garantizar que tu plataforma opere sin problemas, respaldándote en cada paso de tu viaje digital.
@@ -399,7 +387,7 @@
 
         </div>
     </section>
-
+ -->
 
     <!-- ========================================================================= -->
     <!-- 5. ABOUT SECTION ("Nosotros") -->
@@ -420,7 +408,7 @@
 
                 <!-- Right: About Copy & Metrics Counters (col-span 6) -->
                 <div class="lg:col-span-6 space-y-6 lg:pl-4">
-                    <span class="text-[#008f5a] font-semibold text-[13px] tracking-normal block uppercase">
+                    <span class="text-[#047857] font-semibold text-[13px] tracking-normal block uppercase">
                         Sobre AxSoft SYSTEM
                     </span>
                     <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0f172a] tracking-tight leading-[1.16]">
@@ -434,7 +422,7 @@
                     <!-- Misión & Visión Mini Cards -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                         <div class="p-4 rounded-xl bg-gray-50 border border-gray-100">
-                            <div class="flex items-center gap-2 mb-1.5 text-[#008f5a] font-bold text-xs uppercase tracking-wide">
+                            <div class="flex items-center gap-2 mb-1.5 text-[#047857] font-bold text-xs uppercase tracking-wide">
                                 <i data-lucide="target" class="w-4 h-4"></i>
                                 <span>Misión</span>
                             </div>
@@ -443,7 +431,7 @@
                             </p>
                         </div>
                         <div class="p-4 rounded-xl bg-gray-50 border border-gray-100">
-                            <div class="flex items-center gap-2 mb-1.5 text-[#008f5a] font-bold text-xs uppercase tracking-wide">
+                            <div class="flex items-center gap-2 mb-1.5 text-[#047857] font-bold text-xs uppercase tracking-wide">
                                 <i data-lucide="eye" class="w-4 h-4"></i>
                                 <span>Visión</span>
                             </div>
@@ -456,16 +444,16 @@
                     <!-- Stats Counter Row -->
                     <div class="flex items-center gap-6 sm:gap-8 pt-6 border-t border-gray-100 max-w-[480px]">
                         <div>
-                            <div class="text-3xl sm:text-[38px] font-extrabold text-[#0f172a] tracking-tight leading-none mb-1.5">250+</div>
-                            <div class="text-[12px] sm:text-[13px] text-[#6b7280] font-medium leading-tight">Proyectos Realizados</div>
+                            <div class="text-3xl sm:text-[38px] font-extrabold text-[#0f172a] tracking-tight leading-none mb-1.5">50+</div>
+                            <div class="text-[12px] sm:text-[13px] text-[#6b7280] font-medium leading-tight">Proyectos Entregados</div>
                         </div>
 
                         <!-- Divider 1 -->
                         <div class="w-[1px] h-10 bg-gray-200"></div>
 
                         <div>
-                            <div class="text-3xl sm:text-[38px] font-extrabold text-[#0f172a] tracking-tight leading-none mb-1.5">150+</div>
-                            <div class="text-[12px] sm:text-[13px] text-[#6b7280] font-medium leading-tight">Clientes Satisfechos</div>
+                            <div class="text-3xl sm:text-[38px] font-extrabold text-[#0f172a] tracking-tight leading-none mb-1.5">4</div>
+                            <div class="text-[12px] sm:text-[13px] text-[#6b7280] font-medium leading-tight">Soluciones en un solo lugar</div>
                         </div>
 
                         <!-- Divider 2 -->
@@ -541,93 +529,7 @@
     </section>
 
 
-    <!-- ========================================================================= -->
-    <!-- 7. CALL TO ACTION & CONTACT BANNER -->
-    <!-- ========================================================================= -->
-    <section id="contacto" class="relative py-24 md:py-32 bg-[#081216] text-white overflow-hidden">
-        
-        <!-- Background Architecture Image with Warm Lights -->
-        <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80" 
-                 alt="Oficinas AxSoft" 
-                 class="w-full h-full object-cover opacity-20 filter contrast-125">
-            <div class="absolute inset-0 bg-gradient-to-r from-[#081216] via-[#081216]/90 to-transparent"></div>
-        </div>
-
-        <div class="max-w-[1300px] mx-auto px-6 lg:px-12 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                
-                <!-- Left: Headline & Button (col-span 7) -->
-                <div class="lg:col-span-7 space-y-6">
-                    <span class="text-mint font-semibold text-xs tracking-widest uppercase block">
-                        Comienza Hoy
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-white leading-[1.18]">
-                        ¿Listo para Llevar tu Negocio<br>
-                        al Siguiente Nivel?
-                    </h2>
-                    <p class="text-gray-300 text-sm sm:text-base max-w-md leading-relaxed">
-                        Cuéntanos sobre tu proyecto. Recibe asesoramiento de especialistas y un presupuesto personalizado sin compromiso.
-                    </p>
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <button onclick="openQuoteModal()" class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-mint hover:bg-mint-dark text-black font-bold text-sm tracking-wide shadow-[0_0_22px_rgba(0,229,153,0.4)] hover:shadow-[0_0_30px_rgba(0,229,153,0.6)] hover:scale-[1.03] transition-all duration-300">
-                            <span>Solicitar Cotización Gratis</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
-                        </button>
-                        <a href="https://wa.me/51957399289" target="_blank" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/20 hover:border-mint text-white hover:text-mint font-semibold text-sm transition-colors">
-                            <i data-lucide="message-circle" class="w-4 h-4 text-mint"></i>
-                            <span>WhatsApp Directo</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Right: Contact Direct Info Cards (col-span 5) -->
-                <div class="lg:col-span-5 bg-white/[0.04] border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-md space-y-5">
-                    <h3 class="text-lg font-bold text-white mb-2">Información de Contacto</h3>
-                    
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-mint/10 text-mint flex items-center justify-center shrink-0">
-                            <i data-lucide="map-pin" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <span class="text-xs text-gray-400 block">Ubicación</span>
-                            <span class="text-sm font-semibold text-white">Av. Francia 1057 - La Victoria, Lima, Perú</span>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-mint/10 text-mint flex items-center justify-center shrink-0">
-                            <i data-lucide="phone" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <span class="text-xs text-gray-400 block">WhatsApp &amp; Central</span>
-                            <a href="https://wa.me/51957399289" target="_blank" class="text-sm font-semibold text-mint hover:underline">
-                                +51 957 399 289
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-mint/10 text-mint flex items-center justify-center shrink-0">
-                            <i data-lucide="mail" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <span class="text-xs text-gray-400 block">Correo Electrónico</span>
-                            <a href="mailto:ventas@axsoft.net.pe" class="text-sm font-semibold text-white hover:text-mint transition-colors">
-                                ventas@axsoft.net.pe
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
-                        <span>Horario de atención:</span>
-                        <span class="text-gray-200 font-medium">Lun - Vie: 9:00 am - 6:00 pm</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
+  
 
 
     <!-- ========================================================================= -->
@@ -638,7 +540,7 @@
             <!-- Header (2 Columns: Title Left, Paragraph Right) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
                 <div class="lg:col-span-7 space-y-3">
-                    <span class="text-[#00a86b] font-semibold text-[13px] tracking-normal block">
+                    <span class="text-[#047857] font-semibold text-[13px] tracking-normal block">
                         Nuestro Proceso
                     </span>
                     <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0f172a] tracking-tight leading-[1.15]">
@@ -659,7 +561,7 @@
                 <!-- Step 01: Discover -->
                 <div class="relative flex flex-col items-start pr-4">
                     <div class="flex items-center gap-3 mb-6 w-full">
-                        <div class="w-10 h-10 rounded-full bg-mint text-black font-extrabold text-sm flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(0,229,153,0.4)]">
+                        <div class="w-10 h-10 rounded-full bg-mint text-black font-extrabold text-sm flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
                             01
                         </div>
                         <div class="hidden lg:flex items-center flex-1">
@@ -676,7 +578,7 @@
                 <!-- Step 02: Plan -->
                 <div class="relative flex flex-col items-start pr-4">
                     <div class="flex items-center gap-3 mb-6 w-full">
-                        <div class="w-10 h-10 rounded-full bg-mint text-black font-extrabold text-sm flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(0,229,153,0.4)]">
+                        <div class="w-10 h-10 rounded-full bg-mint text-black font-extrabold text-sm flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
                             02
                         </div>
                         <div class="hidden lg:flex items-center flex-1">
@@ -693,7 +595,7 @@
                 <!-- Step 03: Design -->
                 <div class="relative flex flex-col items-start pr-4">
                     <div class="flex items-center gap-3 mb-6 w-full">
-                        <div class="w-10 h-10 rounded-full bg-mint text-black font-extrabold text-sm flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(0,229,153,0.4)]">
+                        <div class="w-10 h-10 rounded-full bg-mint text-black font-extrabold text-sm flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
                             03
                         </div>
                         <div class="hidden lg:flex items-center flex-1">
@@ -710,7 +612,7 @@
                 <!-- Step 04: Develop -->
                 <div class="relative flex flex-col items-start pr-4">
                     <div class="flex items-center gap-3 mb-6 w-full">
-                        <div class="w-10 h-10 rounded-full bg-mint text-black font-extrabold text-sm flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(0,229,153,0.4)]">
+                        <div class="w-10 h-10 rounded-full bg-mint text-black font-extrabold text-sm flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
                             04
                         </div>
                         <div class="hidden lg:flex items-center flex-1">
@@ -727,7 +629,7 @@
                 <!-- Step 05: Launch -->
                 <div class="relative flex flex-col items-start">
                     <div class="flex items-center gap-3 mb-6 w-full">
-                        <div class="w-10 h-10 rounded-full bg-mint text-black font-extrabold text-sm flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(0,229,153,0.4)]">
+                        <div class="w-10 h-10 rounded-full bg-mint text-black font-extrabold text-sm flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
                             05
                         </div>
                     </div>
@@ -778,12 +680,12 @@
                 
                 <!-- Feature 1: Custom Solutions -->
                 <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(0,229,153,0.2)]">
+                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
                         <i data-lucide="layout-grid" class="w-5 h-5 stroke-[2]"></i>
                     </div>
                     <div>
                         <h3 class="text-base font-bold text-white mb-1">Soluciones a Medida</h3>
-                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                        <p class="text-sm text-gray-300 leading-relaxed">
                             Diseñadas según las necesidades únicas de tu negocio.
                         </p>
                     </div>
@@ -791,12 +693,12 @@
 
                 <!-- Feature 2: Modern Technology -->
                 <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(0,229,153,0.2)]">
+                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
                         <i data-lucide="cpu" class="w-5 h-5 stroke-[2]"></i>
                     </div>
                     <div>
                         <h3 class="text-base font-bold text-white mb-1">Tecnología Moderna</h3>
-                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                        <p class="text-sm text-gray-300 leading-relaxed">
                             Plataformas rápidas, escalables y preparadas para el futuro.
                         </p>
                     </div>
@@ -804,12 +706,12 @@
 
                 <!-- Feature 3: On-Time Delivery -->
                 <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(0,229,153,0.2)]">
+                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
                         <i data-lucide="clock" class="w-5 h-5 stroke-[2]"></i>
                     </div>
                     <div>
                         <h3 class="text-base font-bold text-white mb-1">Entregas Puntuales</h3>
-                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                        <p class="text-sm text-gray-300 leading-relaxed">
                             Cumplimiento estricto de cronogramas y compromisos.
                         </p>
                     </div>
@@ -817,12 +719,12 @@
 
                 <!-- Feature 4: Dedicated Support -->
                 <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(0,229,153,0.2)]">
+                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
                         <i data-lucide="headphones" class="w-5 h-5 stroke-[2]"></i>
                     </div>
                     <div>
                         <h3 class="text-base font-bold text-white mb-1">Soporte Dedicado</h3>
-                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                        <p class="text-sm text-gray-300 leading-relaxed">
                             Acompañamiento continuo y asesoría técnica personalizada.
                         </p>
                     </div>
@@ -830,12 +732,12 @@
 
                 <!-- Feature 5: SEO Optimized -->
                 <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(0,229,153,0.2)]">
+                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
                         <i data-lucide="search" class="w-5 h-5 stroke-[2]"></i>
                     </div>
                     <div>
                         <h3 class="text-base font-bold text-white mb-1">Optimización SEO</h3>
-                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                        <p class="text-sm text-gray-300 leading-relaxed">
                             Estructura optimizada para un alto posicionamiento en Google.
                         </p>
                     </div>
@@ -843,12 +745,12 @@
 
                 <!-- Feature 6: Result Driven -->
                 <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(0,229,153,0.2)]">
+                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
                         <i data-lucide="target" class="w-5 h-5 stroke-[2]"></i>
                     </div>
                     <div>
                         <h3 class="text-base font-bold text-white mb-1">Enfoque en Resultados</h3>
-                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                        <p class="text-sm text-gray-300 leading-relaxed">
                             Tu crecimiento comercial y retorno de inversión son nuestra meta.
                         </p>
                     </div>
@@ -869,7 +771,7 @@
             <!-- Header (2 Columns: Title Left, Paragraph Right) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
                 <div class="lg:col-span-7 space-y-3">
-                    <span class="text-[#00a86b] font-semibold text-[13px] tracking-normal block">
+                    <span class="text-[#047857] font-semibold text-[13px] tracking-normal block">
                         Portafolio &amp; Proyectos
                     </span>
                     <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0f172a] tracking-tight leading-[1.15]">
@@ -903,7 +805,7 @@
                     </div>
                     <div class="p-6 flex items-center justify-between">
                         <div>
-                            <h3 class="text-base font-bold text-[#0f172a] group-hover:text-[#00a86b] transition-colors">Portal Web Colegio Liceo</h3>
+                            <h3 class="text-base font-bold text-[#0f172a] group-hover:text-[#047857] transition-colors">Portal Web Colegio Liceo</h3>
                             <span class="text-xs text-gray-400 font-medium">Diseño Web Institucional</span>
                         </div>
                         <div class="w-8 h-8 rounded-full border border-gray-200 group-hover:border-mint group-hover:bg-mint group-hover:text-black flex items-center justify-center text-gray-500 transition-all">
@@ -919,7 +821,7 @@
                     </div>
                     <div class="p-6 flex items-center justify-between">
                         <div>
-                            <h3 class="text-base font-bold text-[#0f172a] group-hover:text-[#00a86b] transition-colors">Tienda Online Textiles &amp; Moda</h3>
+                            <h3 class="text-base font-bold text-[#0f172a] group-hover:text-[#047857] transition-colors">Tienda Online Textiles &amp; Moda</h3>
                             <span class="text-xs text-gray-400 font-medium">E-Commerce &amp; Pasarela</span>
                         </div>
                         <div class="w-8 h-8 rounded-full border border-gray-200 group-hover:border-mint group-hover:bg-mint group-hover:text-black flex items-center justify-center text-gray-500 transition-all">
@@ -935,7 +837,7 @@
                     </div>
                     <div class="p-6 flex items-center justify-between">
                         <div>
-                            <h3 class="text-base font-bold text-[#0f172a] group-hover:text-[#00a86b] transition-colors">Sistema Facturación Soltec</h3>
+                            <h3 class="text-base font-bold text-[#0f172a] group-hover:text-[#047857] transition-colors">Sistema Facturación Soltec</h3>
                             <span class="text-xs text-gray-400 font-medium">Facturación SUNAT &amp; Kardex</span>
                         </div>
                         <div class="w-8 h-8 rounded-full border border-gray-200 group-hover:border-mint group-hover:bg-mint group-hover:text-black flex items-center justify-center text-gray-500 transition-all">
@@ -951,7 +853,7 @@
                     </div>
                     <div class="p-6 flex items-center justify-between">
                         <div>
-                            <h3 class="text-base font-bold text-[#0f172a] group-hover:text-[#00a86b] transition-colors">Plataforma Web Gasfiservis</h3>
+                            <h3 class="text-base font-bold text-[#0f172a] group-hover:text-[#047857] transition-colors">Plataforma Web Gasfiservis</h3>
                             <span class="text-xs text-gray-400 font-medium">Página Web Corporativa</span>
                         </div>
                         <div class="w-8 h-8 rounded-full border border-gray-200 group-hover:border-mint group-hover:bg-mint group-hover:text-black flex items-center justify-center text-gray-500 transition-all">
@@ -967,7 +869,7 @@
                     </div>
                     <div class="p-6 flex items-center justify-between">
                         <div>
-                            <h3 class="text-base font-bold text-[#0f172a] group-hover:text-[#00a86b] transition-colors">Tienda Virtual Sublimate</h3>
+                            <h3 class="text-base font-bold text-[#0f172a] group-hover:text-[#047857] transition-colors">Tienda Virtual Sublimate</h3>
                             <span class="text-xs text-gray-400 font-medium">E-Commerce &amp; Pagos Digitales</span>
                         </div>
                         <div class="w-8 h-8 rounded-full border border-gray-200 group-hover:border-mint group-hover:bg-mint group-hover:text-black flex items-center justify-center text-gray-500 transition-all">
@@ -983,7 +885,7 @@
                     </div>
                     <div class="p-6 flex items-center justify-between">
                         <div>
-                            <h3 class="text-base font-bold text-[#0f172a] group-hover:text-[#00a86b] transition-colors">Sistema Cloud Zurhvac</h3>
+                            <h3 class="text-base font-bold text-[#0f172a] group-hover:text-[#047857] transition-colors">Sistema Cloud Zurhvac</h3>
                             <span class="text-xs text-gray-400 font-medium">Software Web a Medida</span>
                         </div>
                         <div class="w-8 h-8 rounded-full border border-gray-200 group-hover:border-mint group-hover:bg-mint group-hover:text-black flex items-center justify-center text-gray-500 transition-all">
@@ -1126,7 +1028,7 @@
             <!-- Header (2 Columns: Title Left, Paragraph Right + Button) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-14">
                 <div class="lg:col-span-7 space-y-3">
-                    <span class="text-[#00a86b] font-semibold text-[13px] tracking-normal block">
+                    <span class="text-[#047857] font-semibold text-[13px] tracking-normal block">
                         Blog &amp; Novedades
                     </span>
                     <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0f172a] tracking-tight leading-[1.15]">
@@ -1154,14 +1056,14 @@
                             <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="El Futuro del Desarrollo Web" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div class="p-6">
-                            <span class="text-xs font-semibold text-gray-400 block mb-2">12 Mayo, 2026</span>
-                            <h3 class="text-lg font-bold text-[#0f172a] group-hover:text-[#00a86b] transition-colors leading-snug">
+                            <span class="text-xs font-semibold text-gray-500 block mb-2">12 Mayo, 2026</span>
+                            <h3 class="text-lg font-bold text-[#0f172a] group-hover:text-[#047857] transition-colors leading-snug">
                                 El Futuro del Desarrollo Web y la Inteligencia Artificial en 2026
                             </h3>
                         </div>
                     </div>
                     <div class="px-6 pb-6">
-                        <a href="#blog" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00a86b] hover:text-[#007e50] transition-colors">
+                        <a href="#blog" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857] hover:text-[#065f46] transition-colors">
                             <span>Leer Más</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </a>
@@ -1175,14 +1077,14 @@
                             <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=800&q=80" alt="Por que una Tienda Virtual Aumenta Ventas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div class="p-6">
-                            <span class="text-xs font-semibold text-gray-400 block mb-2">28 Abril, 2026</span>
-                            <h3 class="text-lg font-bold text-[#0f172a] group-hover:text-[#00a86b] transition-colors leading-snug">
+                            <span class="text-xs font-semibold text-gray-500 block mb-2">28 Abril, 2026</span>
+                            <h3 class="text-lg font-bold text-[#0f172a] group-hover:text-[#047857] transition-colors leading-snug">
                                 ¿Por qué una Tienda Virtual Aumenta las Ventas de tu Empresa?
                             </h3>
                         </div>
                     </div>
                     <div class="px-6 pb-6">
-                        <a href="#blog" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00a86b] hover:text-[#007e50] transition-colors">
+                        <a href="#blog" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857] hover:text-[#065f46] transition-colors">
                             <span>Leer Más</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </a>
@@ -1196,14 +1098,14 @@
                             <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Claves para Elegir Facturación SUNAT" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div class="p-6">
-                            <span class="text-xs font-semibold text-gray-400 block mb-2">15 Abril, 2026</span>
-                            <h3 class="text-lg font-bold text-[#0f172a] group-hover:text-[#00a86b] transition-colors leading-snug">
+                            <span class="text-xs font-semibold text-gray-500 block mb-2">15 Abril, 2026</span>
+                            <h3 class="text-lg font-bold text-[#0f172a] group-hover:text-[#047857] transition-colors leading-snug">
                                 Claves para Elegir tu Sistema de Facturación Electrónica SUNAT
                             </h3>
                         </div>
                     </div>
                     <div class="px-6 pb-6">
-                        <a href="#blog" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00a86b] hover:text-[#007e50] transition-colors">
+                        <a href="#blog" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857] hover:text-[#065f46] transition-colors">
                             <span>Leer Más</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </a>
@@ -1218,7 +1120,7 @@
     <!-- ========================================================================= -->
     <!-- SECTION: PRE-FOOTER MINI CTA BANNER ("Let's Create Something Amazing") -->
     <!-- ========================================================================= -->
-    <section class="py-14 bg-[#031310] border-t border-b border-white/[0.08] text-white">
+    <!-- <section class="py-14 bg-[#031310] border-t border-b border-white/[0.08] text-white">
         <div class="max-w-[1300px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
             
             <div class="flex items-center gap-6">
@@ -1236,12 +1138,99 @@
             </div>
 
             <div>
-                <button onclick="openQuoteModal()" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-mint hover:bg-mint-dark text-black font-bold text-xs tracking-wide shadow-[0_0_20px_rgba(0,229,153,0.35)] hover:scale-105 transition-all">
+                <button onclick="openQuoteModal()" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-mint hover:bg-mint-dark text-black font-bold text-xs tracking-wide shadow-[0_6px_18px_rgba(0,229,153,0.22)] hover:scale-105 transition-all">
                     <span>Empezar Ahora</span>
                     <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
                 </button>
             </div>
 
+        </div>
+    </section> -->
+      <!-- ========================================================================= -->
+    <!-- 7. CALL TO ACTION & CONTACT BANNER -->
+    <!-- ========================================================================= -->
+    <section id="contacto" class="relative py-24 md:py-32 bg-[#081216] text-white overflow-hidden">
+        
+        <!-- Background Architecture Image with Warm Lights -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80" 
+                 alt="Oficinas AxSoft" 
+                 class="w-full h-full object-cover opacity-20 filter contrast-125">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#081216] via-[#081216]/90 to-transparent"></div>
+        </div>
+
+        <div class="max-w-[1300px] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Left: Headline & Button (col-span 7) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-mint font-semibold text-xs tracking-widest uppercase block">
+                        Comienza Hoy
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-white leading-[1.18]">
+                        ¿Listo para Llevar tu Negocio<br>
+                        al Siguiente Nivel?
+                    </h2>
+                    <p class="text-gray-300 text-sm sm:text-base max-w-md leading-relaxed">
+                        Cuéntanos sobre tu proyecto. Recibe asesoramiento de especialistas y un presupuesto personalizado sin compromiso.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <button onclick="openQuoteModal()" class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-mint hover:bg-mint-dark text-black font-bold text-sm tracking-wide shadow-[0_6px_18px_rgba(0,229,153,0.22)] hover:shadow-[0_6px_18px_rgba(0,229,153,0.22)] hover:scale-[1.03] transition-all duration-300">
+                            <span>Solicitar Cotización Gratis</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+                        </button>
+                        <a href="https://wa.me/51957399289" target="_blank" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/20 hover:border-mint text-white hover:text-mint font-semibold text-sm transition-colors">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="w-4 h-4 text-mint"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Contact Direct Info Cards (col-span 5) -->
+                <div class="lg:col-span-5 bg-white/[0.04] border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-md space-y-5">
+                    <h3 class="text-lg font-bold text-white mb-2">Información de Contacto</h3>
+                    
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-mint/10 text-mint flex items-center justify-center shrink-0">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-400 block">Ubicación</span>
+                            <span class="text-sm font-semibold text-white">Av. Francia 1057 - La Victoria, Lima, Perú</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-mint/10 text-mint flex items-center justify-center shrink-0">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-400 block">WhatsApp &amp; Central</span>
+                            <a href="https://wa.me/51957399289" target="_blank" class="text-sm font-semibold text-mint hover:underline">
+                                +51 957 399 289
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-mint/10 text-mint flex items-center justify-center shrink-0">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-400 block">Correo Electrónico</span>
+                            <a href="mailto:ventas@axsoft.net.pe" class="text-sm font-semibold text-white hover:text-mint transition-colors">
+                                ventas@axsoft.net.pe
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
+                        <span>Horario de atención:</span>
+                        <span class="text-gray-200 font-medium">Lun - Vie: 9:00 am - 6:00 pm</span>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
@@ -1278,7 +1267,7 @@
                         <span class="text-xl font-extrabold tracking-tight text-white group-hover:text-mint transition-colors leading-none">
                             Ax<span class="text-mint">Soft</span>
                         </span>
-                        <span class="text-[8px] uppercase tracking-widest text-gray-500 font-semibold">SYSTEM</span>
+                        <span class="text-[11px] uppercase tracking-widest text-gray-500 font-semibold">SYSTEM</span>
                     </div>
                 </a>
 
@@ -1295,7 +1284,7 @@
                 <!-- Right: Social Circle Buttons -->
                 <div class="flex items-center gap-3">
                     <a href="https://wa.me/51957399289" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:border-mint hover:text-mint hover:bg-mint/10 transition-all" aria-label="WhatsApp AxSoft">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="w-4 h-4"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                     </a>
                     <a href="mailto:ventas@axsoft.net.pe" class="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:border-mint hover:text-mint hover:bg-mint/10 transition-all" aria-label="Email AxSoft">
                         <i data-lucide="mail" class="w-4 h-4"></i>
@@ -1337,9 +1326,9 @@
         <a href="https://wa.me/51957399289?text=Hola%20AxSoft,%20deseo%20m%C3%A1s%20informaci%C3%B3n" 
            target="_blank" 
            rel="noopener noreferrer" 
-           class="relative w-14 h-14 rounded-full bg-[#00e599] hover:bg-[#00c784] text-black flex items-center justify-center shadow-[0_0_25px_rgba(0,229,153,0.5)] hover:scale-110 transition-transform duration-300"
+           class="relative w-14 h-14 rounded-full bg-[#00e599] hover:bg-[#00c784] text-black flex items-center justify-center shadow-[0_6px_18px_rgba(0,229,153,0.22)] hover:scale-110 transition-transform duration-300"
            aria-label="Contactar por WhatsApp">
-            <i data-lucide="message-circle" class="w-7 h-7 stroke-[2.2]"></i>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="w-7 h-7"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
             <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-red-500 rounded-full border-2 border-[#06110f] animate-pulse"></span>
         </a>
     </aside>
@@ -1391,7 +1380,7 @@
                     <label class="block text-xs font-medium text-gray-300 mb-1">Detalles de la Consulta</label>
                     <textarea id="quote-details" rows="3" placeholder="Describe brevemente lo que tu negocio necesita..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-mint transition-colors"></textarea>
                 </div>
-                <button type="submit" class="w-full py-3.5 rounded-full bg-mint text-black font-bold text-sm hover:bg-mint-dark transition-colors shadow-[0_0_20px_rgba(0,229,153,0.35)] mt-2 flex items-center justify-center gap-2">
+                <button type="submit" class="w-full py-3.5 rounded-full bg-mint text-black font-bold text-sm hover:bg-mint-dark transition-colors shadow-[0_6px_18px_rgba(0,229,153,0.22)] mt-2 flex items-center justify-center gap-2">
                     <span>Enviar Requerimiento</span>
                     <i data-lucide="send" class="w-4 h-4"></i>
                 </button>
