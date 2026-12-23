@@ -60,21 +60,214 @@
         /* Ambient Hero Gradient Background */
         .hero-ambient-bg {
             background-color: #06110f;
-            background-image: 
-                linear-gradient(to right, #06110f 0%, rgba(6, 17, 15, 0.95) 32%, rgba(6, 17, 15, 0.45) 58%, rgba(6, 17, 15, 0.1) 100%),
-                url('assets/images/hero-scene-laptop.jpg');
-            background-position: right center;
-            background-size: cover;
-            background-repeat: no-repeat;
+            background-image:
+                radial-gradient(circle at 74% 46%, rgba(0, 229, 153, 0.14) 0%, rgba(12, 42, 34, 0.52) 30%, rgba(6, 17, 15, 0.96) 66%, #06110f 100%),
+                radial-gradient(circle at 18% 20%, rgba(0, 229, 153, 0.05) 0%, transparent 45%);
         }
 
-        /* Móvil: el degradado protege el texto de arriba hacia abajo */
-        @media (max-width: 1023px) {
-            .hero-ambient-bg {
-                background-image:
-                    linear-gradient(to bottom, #06110f 0%, rgba(6, 17, 15, 0.92) 55%, rgba(6, 17, 15, 0.55) 100%),
-                    url('assets/images/hero-scene-laptop.jpg');
-                background-position: center bottom;
+        /* =========================================================
+           HERO ENTRANCE & SHIMMER ANIMATIONS (inspirado en video)
+           ========================================================= */
+        @keyframes heroFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroShimmer {
+            0% { transform: translateX(-140%) skewX(-20deg); }
+            45%, 100% { transform: translateX(260%) skewX(-20deg); }
+        }
+
+        @keyframes heroStageIn {
+            from {
+                opacity: 0;
+                transform: translateY(26px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes heroCardEmergeRight {
+            from {
+                opacity: 0;
+                transform: translate(-36px, 16px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        @keyframes heroCardEmergeLeft {
+            from {
+                opacity: 0;
+                transform: translate(32px, 18px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        @keyframes heroFloatA {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-9px); }
+        }
+
+        @keyframes heroFloatB {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(8px); }
+        }
+
+        @keyframes heroOrbFloat {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(0, -10px); }
+        }
+
+        /* Auto-scroll suave dentro de la pantalla de la laptop */
+        @keyframes heroLaptopScroll {
+            0%, 14% { transform: translateY(0%); }
+            34%, 48% { transform: translateY(-33.5%); }
+            68%, 84% { transform: translateY(-64%); }
+            96%, 100% { transform: translateY(0%); }
+        }
+
+        /* Auto-scroll sincronizado dentro del celular */
+        @keyframes heroPhoneScroll {
+            0%, 16% { transform: translateY(0%); }
+            38%, 52% { transform: translateY(-34%); }
+            72%, 86% { transform: translateY(-62%); }
+            97%, 100% { transform: translateY(0%); }
+        }
+
+        .hero-anim-up {
+            opacity: 0;
+            animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .hero-delay-1 { animation-delay: 0.06s; }
+        .hero-delay-2 { animation-delay: 0.18s; }
+        .hero-delay-3 { animation-delay: 0.30s; }
+        .hero-delay-4 { animation-delay: 0.42s; }
+        .hero-delay-5 { animation-delay: 0.54s; }
+        .hero-delay-6 { animation-delay: 0.66s; }
+        .hero-delay-7 { animation-delay: 0.78s; }
+
+        .hero-shimmer-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-shimmer-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: translateX(-140%) skewX(-20deg);
+            animation: heroShimmer 3.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .hero-stage {
+            opacity: 0;
+            animation: heroStageIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+        }
+
+        /* Fundido radial suave del margen vacío hacia el fondo #06110f (conserva 100% del podio y sombras) */
+        .hero-studio-cutout {
+            -webkit-mask-image: radial-gradient(ellipse 48% 44% at 50% 54%, black 74%, transparent 100%);
+            mask-image: radial-gradient(ellipse 48% 44% at 50% 54%, black 74%, transparent 100%);
+        }
+
+        .hero-screen-quad {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 440px;
+            height: 280px;
+            transform-origin: 0 0;
+            overflow: hidden;
+            border-radius: 5px;
+            background: #06110f;
+            z-index: 10;
+            will-change: transform;
+        }
+
+        .hero-phone-overlay {
+            position: absolute;
+            left: 61.8%;
+            top: 51.7%;
+            width: 9.9%;
+            height: 18.2%;
+            z-index: 20;
+            border-radius: 11px;
+            padding: 2.5px;
+            background: linear-gradient(145deg, #253331 0%, #0d1514 100%);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+        }
+
+        .hero-laptop-track {
+            animation: heroLaptopScroll 14s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            will-change: transform;
+        }
+
+        .hero-phone-track {
+            animation: heroPhoneScroll 14s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            will-change: transform;
+        }
+
+        .hero-stage:hover .hero-laptop-track,
+        .hero-stage:hover .hero-phone-track {
+            animation-play-state: paused;
+        }
+
+        .hero-card-right {
+            opacity: 0;
+            animation:
+                heroCardEmergeRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards,
+                heroFloatA 5.4s ease-in-out 1.6s infinite;
+        }
+
+        .hero-card-left {
+            opacity: 0;
+            animation:
+                heroCardEmergeLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards,
+                heroFloatB 6.2s ease-in-out 1.9s infinite;
+        }
+
+        .hero-orb-1 {
+            animation: heroOrbFloat 4.8s ease-in-out infinite;
+        }
+        .hero-orb-2 {
+            animation: heroOrbFloat 6s ease-in-out 1.2s infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-anim-up,
+            .hero-stage,
+            .hero-card-right,
+            .hero-card-left {
+                opacity: 1 !important;
+                animation: none !important;
+                transform: none !important;
+            }
+            .hero-laptop-track,
+            .hero-phone-track,
+            .hero-orb-1,
+            .hero-orb-2,
+            .hero-shimmer-wrap::after {
+                animation: none !important;
+            }
+            .hero-stage-inner {
+                transition: none !important;
+                transform: none !important;
             }
         }
 
@@ -131,50 +324,59 @@
     <!-- ========================================================================= -->
     <!-- 2. HERO SECTION -->
     <!-- ========================================================================= -->
-    <section id="home" class="relative pt-28 pb-20 md:pt-36 md:pb-28 hero-ambient-bg overflow-hidden min-h-[660px] flex items-center">
+    <section id="home" class="relative pt-28 pb-20 md:pt-36 md:pb-24 hero-ambient-bg overflow-hidden min-h-[680px] flex items-center">
         
         <div class="max-w-[1300px] mx-auto px-6 lg:px-12 relative z-10 w-full">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
                 
                 <!-- Left Column: Copy & Actions (col-span 6) -->
                 <div class="lg:col-span-6 space-y-6 z-20">
+
+                    <!-- Animated Pill Badge with Shimmer -->
+                    <div class="hero-anim-up hero-delay-1 inline-flex">
+                        <span class="hero-shimmer-wrap inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-mint/10 border border-mint/25 text-mint text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+                            <span class="w-1.5 h-1.5 rounded-full bg-mint animate-pulse"></span>
+                            Diseño Web &bull; E-Commerce &bull; Facturación SUNAT
+                        </span>
+                    </div>
                     
-                    <!-- Main Headline -->
-                    <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.14] text-balance">
-                        Web, tienda virtual y facturación SUNAT <span class="text-mint">con un solo proveedor.</span>
+                    <!-- Main Headline (staggered lines) -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-bold text-white tracking-tight leading-[1.13] text-balance">
+                        <span class="block hero-anim-up hero-delay-2">Web, tienda virtual y facturación SUNAT</span>
+                        <span class="block text-mint hero-anim-up hero-delay-3">con un solo proveedor.</span>
                     </h1>
 
                     <!-- Paragraph description -->
-                    <p class="text-gray-300 text-base max-w-[480px] leading-relaxed">
+                    <p class="hero-anim-up hero-delay-4 text-gray-300 text-base max-w-[490px] leading-relaxed">
                         En <strong>AxSoft SYSTEM</strong> creamos páginas web, tiendas virtuales, facturación electrónica y correos corporativos para que tu negocio venda y facture en línea.
                     </p>
 
                     <!-- CTAs -->
-                    <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-2">
-                        <!-- Primary Button: Escribir por WhatsApp -->
-                        <a href="https://wa.me/51957399289?text=Hola%20AxSoft,%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp (se abre en una pestaña nueva)" class="inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-mint hover:bg-mint-dark text-black font-bold text-[14px] tracking-wide shadow-[0_8px_24px_rgba(0,229,153,0.25)] hover:-translate-y-0.5 transition-[background-color,transform] duration-200 motion-reduce:transition-none motion-reduce:hover:transform-none">
+                    <div class="hero-anim-up hero-delay-5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-1">
+                        <!-- Primary Button: Escribir por WhatsApp (with Shimmer) -->
+                        <a href="https://wa.me/51957399289?text=Hola%20AxSoft,%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp (se abre en una pestaña nueva)" class="hero-shimmer-wrap inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-mint hover:bg-mint-dark text-black font-bold text-[14px] tracking-wide shadow-[0_8px_28px_rgba(0,229,153,0.3)] hover:-translate-y-0.5 transition-[background-color,transform] duration-200 motion-reduce:transition-none motion-reduce:hover:transform-none">
                             <span>Escribir por WhatsApp</span>
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="w-4 h-4"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                         </a>
 
                         <!-- Secondary Button: Ver Servicios -->
-                        <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full border border-white/20 hover:border-mint text-white hover:text-mint font-medium text-[14px] transition-colors">
+                        <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-white/20 hover:border-mint text-white hover:text-mint font-medium text-[14px] transition-colors">
                             <span>Ver Servicios</span>
                             <i data-lucide="arrow-down" class="w-4 h-4"></i>
                         </a>
                     </div>
 
-                    <!-- Servicios -->
-                    <ul class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-gray-300">
-                        <li class="flex items-center gap-2">
+                    <!-- Servicios (staggered) -->
+                    <ul class="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-gray-300">
+                        <li class="hero-anim-up hero-delay-5 flex items-center gap-2">
                             <i data-lucide="check-circle-2" class="w-4 h-4 text-mint" aria-hidden="true"></i>
                             <span>Páginas web y tiendas virtuales</span>
                         </li>
-                        <li class="flex items-center gap-2">
+                        <li class="hero-anim-up hero-delay-6 flex items-center gap-2">
                             <i data-lucide="check-circle-2" class="w-4 h-4 text-mint" aria-hidden="true"></i>
                             <span>Facturación electrónica SUNAT</span>
                         </li>
-                        <li class="flex items-center gap-2">
+                        <li class="hero-anim-up hero-delay-7 flex items-center gap-2">
                             <i data-lucide="check-circle-2" class="w-4 h-4 text-mint" aria-hidden="true"></i>
                             <span>Correos corporativos</span>
                         </li>
@@ -182,8 +384,202 @@
 
                 </div>
 
-                <!-- Right Column: Natural Spacing for Background Laptop Scene -->
-                <div class="lg:col-span-6 min-h-[320px] sm:min-h-[420px] lg:min-h-[520px] relative mt-4 lg:mt-0 flex items-end justify-end">
+                <!-- Right Column: Photorealistic 3D Studio Laptop (Exact Video Angle) + Live Auto-Scroll Screens + Emerging UI Cards -->
+                <div class="lg:col-span-6 relative flex items-center justify-center pt-4 lg:pt-0" aria-hidden="true">
+                    <div id="heroStage" class="hero-stage relative w-full max-w-[640px] mx-auto lg:-my-8 select-none">
+
+                        <!-- Ambient Mint Halo Glow -->
+                        <div class="absolute -inset-4 rounded-full bg-mint/[0.08] blur-3xl pointer-events-none"></div>
+
+                        <!-- EMERGING FLOATING CARD 1 (Top-Left) -->
+                        <div class="hero-card-left hidden sm:block absolute left-2 top-12 z-30 w-[178px] rounded-2xl bg-[#0a1d19]/92 border border-mint/25 backdrop-blur-md p-3 shadow-[0_22px_45px_rgba(0,0,0,0.55)]">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[9px] font-semibold text-gray-400 uppercase tracking-wider">Rendimiento SEO</span>
+                                <span class="inline-flex items-center text-[9px] font-bold text-mint bg-mint/10 px-1.5 py-0.5 rounded-full">99/100</span>
+                            </div>
+                            <div class="flex items-baseline gap-1.5">
+                                <span class="text-base font-extrabold text-white">+42%</span>
+                                <span class="text-[10px] text-mint font-semibold">Consultas</span>
+                            </div>
+                            <div class="mt-1.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                                <div class="h-full w-[86%] rounded-full bg-gradient-to-r from-emerald-400 to-mint"></div>
+                            </div>
+                        </div>
+
+                        <!-- EMERGING FLOATING CARD 2 (Top-Right) -->
+                        <div class="hero-card-right absolute right-2 sm:right-4 top-8 sm:top-12 z-30 w-[180px] sm:w-[205px] rounded-2xl bg-[#0a1d19]/92 border border-white/15 backdrop-blur-md p-3 shadow-[0_24px_50px_rgba(0,0,0,0.6)]">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-2 h-2 rounded-full bg-mint animate-pulse"></span>
+                                <span class="text-[10px] font-bold text-white tracking-wide">SUNAT Electrónica</span>
+                                <span class="ml-auto text-[9px] text-mint font-semibold">En vivo</span>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between text-[9px] bg-white/[0.04] rounded-lg px-2 py-1 border border-white/5">
+                                    <span class="text-gray-300 font-medium">F001-0482</span>
+                                    <span class="text-mint font-bold">Aceptada</span>
+                                </div>
+                                <div class="flex items-center justify-between text-[9px] bg-white/[0.04] rounded-lg px-2 py-1 border border-white/5">
+                                    <span class="text-gray-300 font-medium">B001-1920</span>
+                                    <span class="text-mint font-bold">S/ 1,450</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1:1 3D STUDIO CONTAINER (Exact Angle Base + Projective Live Screens) -->
+                        <div id="heroStudioBox" class="relative w-full aspect-square">
+                            <!-- Photorealistic 3D Studio Render (Complete Uncropped Pedestal, AxSoft Dark Emerald + Mint) -->
+                            <img src="assets/images/hero-3d-studio-wide.jpg" alt="" class="hero-studio-cutout w-full h-full object-contain block pointer-events-none">
+
+                            <!-- LIVE AUTO-SCROLLING LAPTOP SCREEN (Mapped via exact 4-corner matrix3d) -->
+                            <div id="heroLaptopScreen" class="hero-screen-quad">
+                                <!-- Fixed Browser Top Bar -->
+                                <div class="relative z-20 flex items-center justify-between px-3 py-1.5 bg-[#091815] border-b border-white/10">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-rose-400/80"></span>
+                                        <span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
+                                        <span class="w-2 h-2 rounded-full bg-mint/90"></span>
+                                    </div>
+                                    <div class="px-3 py-0.5 rounded-md bg-white/[0.06] text-[9px] text-gray-300 font-medium tracking-wide">
+                                        axsoft.net.pe
+                                    </div>
+                                    <div class="w-8"></div>
+                                </div>
+
+                                <!-- Scrolling Website Track -->
+                                <div class="relative h-[calc(100%-26px)] overflow-hidden">
+                                    <div class="hero-laptop-track w-full">
+                                        <!-- SLIDE 1: Dark Hero inside Laptop -->
+                                        <div class="p-4 bg-gradient-to-br from-[#071c17] via-[#061310] to-[#040c0a] border-b border-white/10">
+                                            <div class="flex items-center justify-between mb-3">
+                                                <span class="text-[11px] font-extrabold text-white tracking-tight">Ax<span class="text-mint">Soft</span></span>
+                                                <div class="flex items-center gap-2.5 text-[8px] text-gray-400">
+                                                    <span>Inicio</span>
+                                                    <span>Servicios</span>
+                                                    <span>Tiendas</span>
+                                                    <span class="px-2 py-0.5 rounded-full bg-mint text-black font-bold">Cotizar</span>
+                                                </div>
+                                            </div>
+                                            <div class="grid grid-cols-12 gap-3 items-center">
+                                                <div class="col-span-7 space-y-2">
+                                                    <span class="inline-block px-2 py-0.5 rounded-full bg-mint/15 text-mint text-[7px] font-bold uppercase">Soluciones Digitales</span>
+                                                    <p class="text-[15px] font-extrabold text-white leading-[1.15]">Impulsamos tu negocio <span class="text-mint">al mundo digital</span></p>
+                                                    <p class="text-[8px] text-gray-400 leading-relaxed">Webs rápidas, e-commerce y facturación SUNAT en una sola plataforma.</p>
+                                                    <div class="flex items-center gap-1.5 pt-1">
+                                                        <span class="px-2.5 py-1 rounded-full bg-mint text-black text-[8px] font-bold">Empezar ahora</span>
+                                                        <span class="px-2 py-1 rounded-full border border-white/20 text-white text-[8px]">Ver demos</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-span-5 rounded-xl bg-white/[0.04] border border-white/10 p-2.5 space-y-2">
+                                                    <div class="flex items-center justify-between text-[8px]">
+                                                        <span class="text-gray-400">Ventas mes</span>
+                                                        <span class="text-mint font-bold">+38%</span>
+                                                    </div>
+                                                    <p class="text-[13px] font-extrabold text-white">S/ 48,920</p>
+                                                    <div class="flex items-end gap-1 h-9 pt-1">
+                                                        <span class="flex-1 h-[40%] rounded-t bg-mint/30"></span>
+                                                        <span class="flex-1 h-[62%] rounded-t bg-mint/45"></span>
+                                                        <span class="flex-1 h-[50%] rounded-t bg-mint/35"></span>
+                                                        <span class="flex-1 h-[80%] rounded-t bg-mint/70"></span>
+                                                        <span class="flex-1 h-[100%] rounded-t bg-mint"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- SLIDE 2: White Services Section inside Laptop -->
+                                        <div class="p-4 bg-white text-[#0f172a]">
+                                            <div class="flex items-center justify-between mb-2.5">
+                                                <div>
+                                                    <span class="text-[7px] font-bold uppercase tracking-wider text-[#047857] block">Nuestros Servicios</span>
+                                                    <p class="text-[12px] font-extrabold leading-tight">Todo lo que tu empresa necesita</p>
+                                                </div>
+                                                <span class="text-[8px] font-bold text-[#047857]">Ver todo &rarr;</span>
+                                            </div>
+                                            <div class="grid grid-cols-3 gap-2">
+                                                <div class="rounded-lg bg-[#f8fafc] border border-gray-100 p-2">
+                                                    <div class="w-5 h-5 rounded-md bg-[#e6fbf4] text-[#00b87a] flex items-center justify-center mb-1 text-[9px] font-bold">W</div>
+                                                    <p class="text-[9px] font-bold leading-tight mb-0.5">Páginas Web</p>
+                                                    <p class="text-[7px] text-gray-500 leading-snug">Diseño SEO veloz y responsive.</p>
+                                                </div>
+                                                <div class="rounded-lg bg-[#f8fafc] border border-gray-100 p-2">
+                                                    <div class="w-5 h-5 rounded-md bg-[#ebf3fe] text-[#2563eb] flex items-center justify-center mb-1 text-[9px] font-bold">E</div>
+                                                    <p class="text-[9px] font-bold leading-tight mb-0.5">Tiendas Online</p>
+                                                    <p class="text-[7px] text-gray-500 leading-snug">Pagos con Yape, Plin y tarjetas.</p>
+                                                </div>
+                                                <div class="rounded-lg bg-[#f8fafc] border border-gray-100 p-2">
+                                                    <div class="w-5 h-5 rounded-md bg-[#fef2e8] text-[#ea580c] flex items-center justify-center mb-1 text-[9px] font-bold">S</div>
+                                                    <p class="text-[9px] font-bold leading-tight mb-0.5">Facturación</p>
+                                                    <p class="text-[7px] text-gray-500 leading-snug">Boletas y facturas SUNAT al instante.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- SLIDE 3: Dark Live Store & SUNAT Activity inside Laptop -->
+                                        <div class="p-4 bg-[#041411] text-white border-t border-white/10">
+                                            <div class="flex items-center justify-between mb-2">
+                                                <span class="text-[10px] font-bold text-white">Panel Comercial en Vivo</span>
+                                                <span class="px-2 py-0.5 rounded-full bg-mint/15 text-mint text-[7px] font-bold">100% Operativo</span>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <div class="rounded-lg bg-white/[0.04] border border-white/10 p-2">
+                                                    <span class="text-[7px] text-gray-400 block">Tienda Virtual</span>
+                                                    <span class="text-[11px] font-extrabold text-white">Pedido #1048</span>
+                                                    <span class="block text-[7px] text-mint mt-0.5">Pagado con Yape &bull; S/ 320</span>
+                                                </div>
+                                                <div class="rounded-lg bg-white/[0.04] border border-white/10 p-2">
+                                                    <span class="text-[7px] text-gray-400 block">Comprobante SUNAT</span>
+                                                    <span class="text-[11px] font-extrabold text-white">CPE Emitido</span>
+                                                    <span class="block text-[7px] text-mint mt-0.5">CDR Aceptado &bull; PDF/XML</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- LIVE AUTO-SCROLLING SMARTPHONE SCREEN (Upright Foreground) -->
+                            <div class="hero-phone-overlay">
+                                <div class="relative w-full h-full rounded-[11px] overflow-hidden bg-[#06110f]">
+                                    <!-- Dynamic Island -->
+                                    <div class="absolute top-1 left-1/2 -translate-x-1/2 z-20 w-7 h-1.5 rounded-full bg-black"></div>
+                                    <div class="hero-phone-track w-full pt-3">
+                                        <!-- Mobile Hero -->
+                                        <div class="p-2 bg-gradient-to-b from-[#08241d] to-[#06110f] space-y-1 border-b border-white/10">
+                                            <span class="text-[7px] font-extrabold text-white block">Ax<span class="text-mint">Soft</span></span>
+                                            <p class="text-[8px] font-extrabold text-white leading-tight">Tu web en <span class="text-mint">móvil y PC</span></p>
+                                            <span class="inline-block px-1.5 py-0.5 rounded-full bg-mint text-black text-[6px] font-bold">WhatsApp</span>
+                                        </div>
+                                        <!-- Mobile Cards -->
+                                        <div class="p-1.5 bg-white text-[#0f172a] space-y-1">
+                                            <div class="rounded bg-[#f6f8fb] border border-gray-100 p-1">
+                                                <p class="text-[6.5px] font-bold leading-tight">Páginas Web</p>
+                                                <p class="text-[5.5px] text-gray-500 leading-tight">100% Responsive</p>
+                                            </div>
+                                            <div class="rounded bg-[#f6f8fb] border border-gray-100 p-1">
+                                                <p class="text-[6.5px] font-bold leading-tight">Tienda Virtual</p>
+                                                <p class="text-[5.5px] text-gray-500 leading-tight">Yape / Tarjetas</p>
+                                            </div>
+                                            <div class="rounded bg-[#f6f8fb] border border-gray-100 p-1">
+                                                <p class="text-[6.5px] font-bold leading-tight">Facturación</p>
+                                                <p class="text-[5.5px] text-gray-500 leading-tight">SUNAT QR</p>
+                                            </div>
+                                        </div>
+                                        <!-- Mobile Live Notification -->
+                                        <div class="p-1.5 bg-[#041411] text-white space-y-1">
+                                            <div class="rounded bg-mint/15 border border-mint/30 p-1.5">
+                                                <span class="text-[6px] font-bold text-mint block">Nueva Venta</span>
+                                                <span class="text-[7px] font-bold text-white">S/ 490.00</span>
+                                            </div>
+                                            <div class="rounded bg-white/[0.05] border border-white/10 p-1.5">
+                                                <span class="text-[6px] text-mint font-bold block">SSL Activo</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
 
             </div>
@@ -1235,85 +1631,7 @@
     </section>
 
 
-    <!-- ========================================================================= -->
-    <!-- 8. FOOTER (Option C: Diseño de la Maqueta + Identidad AxSoft) -->
-    <!-- ========================================================================= -->
-    <footer class="bg-[#020d0b] text-gray-400 text-sm pt-14 pb-10 relative overflow-hidden">
-        
-        <!-- Decorative Ambient Wireframe Graphic (como en la imagen de referencia) -->
-        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[220px] pointer-events-none opacity-20">
-            <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full stroke-mint fill-none stroke-[0.6]">
-                <line x1="300" y1="10" x2="50" y2="190" />
-                <line x1="300" y1="10" x2="150" y2="190" />
-                <line x1="300" y1="10" x2="250" y2="190" />
-                <line x1="300" y1="10" x2="350" y2="190" />
-                <line x1="300" y1="10" x2="450" y2="190" />
-                <line x1="300" y1="10" x2="550" y2="190" />
-                <path d="M 50,190 Q 300,140 550,190" />
-                <path d="M 120,150 Q 300,100 480,150" />
-                <path d="M 180,110 Q 300,70 420,110" />
-            </svg>
-        </div>
-
-        <div class="max-w-[1300px] mx-auto px-6 lg:px-12 relative z-10">
-            
-            <!-- Top Row: Logo | Centered Menu | Social Icons -->
-            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-                
-                <!-- Left: Logo AxSoft -->
-                <a href="#home" class="flex items-center gap-2.5 group">
-                    <img src="assets/images/logo2.png" alt="AxSoft SYSTEM" class="h-8 w-auto transition-transform group-hover:scale-105" onerror="this.style.display='none'">
-                    <div class="flex flex-col">
-                        <span class="text-xl font-extrabold tracking-tight text-white group-hover:text-mint transition-colors leading-none">
-                            Ax<span class="text-mint">Soft</span>
-                        </span>
-                        <span class="text-[11px] uppercase tracking-widest text-gray-500 font-semibold">SYSTEM</span>
-                    </div>
-                </a>
-
-                <!-- Center: Navigation Links -->
-                <nav class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs sm:text-sm font-medium text-gray-300">
-                    <a href="#home" class="hover:text-mint transition-colors">Inicio</a>
-                    <a href="#about" class="hover:text-mint transition-colors">Nosotros</a>
-                    <a href="#services" class="hover:text-mint transition-colors">Servicios</a>
-                    <a href="#our-portfolio" class="hover:text-mint transition-colors">Portafolio</a>
-                    <a href="#blog" class="hover:text-mint transition-colors">Blog</a>
-                    <a href="#contacto" class="hover:text-mint transition-colors">Contacto</a>
-                </nav>
-
-                <!-- Right: Social Circle Buttons -->
-                <div class="flex items-center gap-3">
-                    <a href="https://wa.me/51957399289" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:border-mint hover:text-mint hover:bg-mint/10 transition-all" aria-label="WhatsApp AxSoft">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="w-4 h-4"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                    </a>
-                    <a href="mailto:ventas@axsoft.net.pe" class="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:border-mint hover:text-mint hover:bg-mint/10 transition-all" aria-label="Email AxSoft">
-                        <i data-lucide="mail" class="w-4 h-4"></i>
-                    </a>
-                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:border-mint hover:text-mint hover:bg-mint/10 transition-all" aria-label="Facebook AxSoft">
-                        <i data-lucide="facebook" class="w-4 h-4"></i>
-                    </a>
-                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:border-mint hover:text-mint hover:bg-mint/10 transition-all" aria-label="Instagram AxSoft">
-                        <i data-lucide="instagram" class="w-4 h-4"></i>
-                    </a>
-                </div>
-
-            </div>
-
-            <!-- Divider Line -->
-            <div class="h-[1px] w-full bg-white/[0.08] my-8"></div>
-
-            <!-- Bottom Row: Copyright Left | Tagline Right -->
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-                <div>
-                    &copy; <?php echo date('Y'); ?> AxSoft SYSTEM. Todos los derechos reservados.
-                </div>
-                <div class="text-gray-400 hover:text-gray-200 transition-colors">
-                    Tecnología que transforma tu negocio.
-                </div>
-            </div>
-
-        </div>
-    </footer>
+    <?php include 'includes/footer.php'; ?>
 
 
     <!-- ========================================================================= -->
@@ -1525,6 +1843,71 @@
                 closeQuoteModal();
             }
         });
+
+        // Proyección exacta (homografía 3D) de la pantalla interactiva sobre el MacBook Pro 3D
+        (function () {
+            const box = document.getElementById('heroStudioBox');
+            const screenEl = document.getElementById('heroLaptopScreen');
+            if (!box || !screenEl) return;
+
+            function solveLinear8(A, b) {
+                const n = 8;
+                const M = A.map((row, i) => [...row, b[i]]);
+                for (let col = 0; col < n; col++) {
+                    let pivot = col;
+                    for (let r = col + 1; r < n; r++) {
+                        if (Math.abs(M[r][col]) > Math.abs(M[pivot][col])) pivot = r;
+                    }
+                    [M[col], M[pivot]] = [M[pivot], M[col]];
+                    const div = M[col][col] || 1e-12;
+                    for (let c = col; c <= n; c++) M[col][c] /= div;
+                    for (let r = 0; r < n; r++) {
+                        if (r === col) continue;
+                        const factor = M[r][col];
+                        for (let c = col; c <= n; c++) M[r][c] -= factor * M[col][c];
+                    }
+                }
+                return M.map(row => row[n]);
+            }
+
+            function alignLaptopScreen() {
+                const bw = box.clientWidth;
+                const bh = box.clientHeight;
+                if (!bw || !bh) return;
+
+                const sw = screenEl.offsetWidth;
+                const sh = screenEl.offsetHeight;
+
+                // 4 esquinas exactas del vidrio interior de la MacBook Pro en hero-3d-studio-wide.jpg
+                const src = [[0, 0], [sw, 0], [sw, sh], [0, sh]];
+                const dst = [
+                    [bw * 0.352, bh * 0.343], // sup-izq
+                    [bw * 0.663, bh * 0.356], // sup-der
+                    [bw * 0.642, bh * 0.586], // inf-der
+                    [bw * 0.329, bh * 0.548]  // inf-izq
+                ];
+
+                const A = [];
+                const b = [];
+                for (let i = 0; i < 4; i++) {
+                    const [sx, sy] = src[i];
+                    const [dx, dy] = dst[i];
+                    A.push([sx, sy, 1, 0, 0, 0, -sx * dx, -sy * dx]);
+                    b.push(dx);
+                    A.push([0, 0, 0, sx, sy, 1, -sx * dy, -sy * dy]);
+                    b.push(dy);
+                }
+
+                const [a, b1, c, d, e, f, g, h] = solveLinear8(A, b);
+                screenEl.style.transform = `matrix3d(${a},${d},0,${g},${b1},${e},0,${h},0,0,1,0,${c},${f},0,1)`;
+            }
+
+            alignLaptopScreen();
+            window.addEventListener('resize', alignLaptopScreen);
+            if (typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(alignLaptopScreen).observe(box);
+            }
+        })();
     </script>
 </body>
 </html>
