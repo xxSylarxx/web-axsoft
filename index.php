@@ -534,7 +534,7 @@
                     <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-2">
                         <!-- Primary Button: Escribir por WhatsApp -->
                         <a href="https://wa.me/51957399289?text=Hola%20AxSoft,%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp (se abre en una pestaña nueva)" class="hero-shimmer-wrap inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-mint hover:bg-mint-dark text-black font-bold text-[14px] tracking-wide shadow-[0_8px_24px_rgba(0,229,153,0.25)] hover:-translate-y-0.5 transition-[background-color,transform] duration-200 motion-reduce:transition-none motion-reduce:hover:transform-none">
-                            <span>Escribir por WhatsApp</span>
+                            <span>WhatsApp</span>
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="w-4 h-4"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                         </a>
 
@@ -1122,7 +1122,7 @@
             </p>
 
             <!-- Client Logos Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-5 items-center justify-center">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-4 items-center justify-center">
                 
                 <div class="bg-white rounded-xl p-4 flex items-center justify-center h-24 hover:scale-105 transition-transform duration-300 shadow-sm">
                     <img src="assets/images/liceo.png" alt="Colegio Liceo" class="max-h-14 max-w-full object-contain">
@@ -1154,6 +1154,10 @@
 
                 <div class="bg-white rounded-xl p-4 flex items-center justify-center h-24 hover:scale-105 transition-transform duration-300 shadow-sm">
                     <img src="assets/images/logo_siasac.png" alt="SIASAC" class="max-h-14 max-w-full object-contain">
+                </div>
+
+                <div class="bg-white rounded-xl p-4 flex items-center justify-center h-24 hover:scale-105 transition-transform duration-300 shadow-sm">
+                    <img src="assets/images/logo_grupoace.png" alt="Grupo ACE" class="max-h-14 max-w-full object-contain">
                 </div>
 
             </div>
@@ -1944,8 +1948,8 @@
                         </svg>
                         <div>
                             <span class="text-xs text-gray-400 block">Correo Electrónico</span>
-                            <a href="mailto:ventas@axsoft.net.pe" class="text-sm font-semibold text-white hover:text-mint transition-colors">
-                                ventas@axsoft.net.pe
+                            <a href="mailto:contacto@axsoft.net.pe" class="text-sm font-semibold text-white hover:text-mint transition-colors">
+                                contacto@axsoft.net.pe
                             </a>
                         </div>
                     </div>
@@ -2028,7 +2032,9 @@
                     <label class="block text-xs font-medium text-gray-300 mb-1">Detalles de la Consulta</label>
                     <textarea id="quote-details" rows="3" placeholder="Describe brevemente lo que tu negocio necesita..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-mint transition-colors"></textarea>
                 </div>
-                <button type="submit" class="w-full py-3.5 rounded-full bg-mint text-black font-bold text-sm hover:bg-mint-dark transition-colors shadow-[0_6px_18px_rgba(0,229,153,0.22)] mt-2 flex items-center justify-center gap-2">
+                <input type="text" id="quote-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+                <div id="quote-feedback" class="hidden text-xs font-medium rounded-xl px-4 py-3"></div>
+                <button type="submit" id="quote-submit-btn" class="w-full py-3.5 rounded-full bg-mint text-black font-bold text-sm hover:bg-mint-dark transition-colors shadow-[0_6px_18px_rgba(0,229,153,0.22)] mt-2 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
                     <span>Enviar Requerimiento</span>
                     <i data-lucide="send" class="w-4 h-4"></i>
                 </button>
@@ -2043,18 +2049,6 @@
     <script>
         // Lucide Icons initialization
         lucide.createIcons();
-
-        // Mobile menu toggle
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        function toggleMobileMenu() {
-            mobileMenu.classList.toggle('hidden');
-        }
-
-        if (menuBtn) {
-            menuBtn.addEventListener('click', toggleMobileMenu);
-        }
 
         // Quote modal controls
         function openQuoteModal() {
@@ -2080,30 +2074,56 @@
             openQuoteModal();
         }
 
-        // Form submit handler - sends via WhatsApp for instant conversion
-        function handleFormSubmit(e) {
+        // Form submit handler - envía correo real mediante PHPMailer (PHP 8)
+        async function handleFormSubmit(e) {
             e.preventDefault();
-            const name = document.getElementById('quote-name').value;
-            const company = document.getElementById('quote-company').value || 'Particular';
-            const phone = document.getElementById('quote-phone').value;
-            const email = document.getElementById('quote-email').value;
-            const service = document.getElementById('quote-service').value;
-            const details = document.getElementById('quote-details').value || 'Sin detalles adicionales';
+            const form = document.getElementById('quote-form');
+            const btn = document.getElementById('quote-submit-btn');
+            const feedback = document.getElementById('quote-feedback');
 
-            const message = `*Nueva Consulta desde la Web AxSoft*%0A%0A` +
-                            `*Nombre:* ${encodeURIComponent(name)}%0A` +
-                            `*Empresa:* ${encodeURIComponent(company)}%0A` +
-                            `*Teléfono:* ${encodeURIComponent(phone)}%0A` +
-                            `*Correo:* ${encodeURIComponent(email)}%0A` +
-                            `*Servicio:* ${encodeURIComponent(service)}%0A` +
-                            `*Detalles:* ${encodeURIComponent(details)}`;
+            const payload = {
+                nombre: document.getElementById('quote-name').value.trim(),
+                empresa: document.getElementById('quote-company').value.trim(),
+                telefono: document.getElementById('quote-phone').value.trim(),
+                correo: document.getElementById('quote-email').value.trim(),
+                servicio: document.getElementById('quote-service').value,
+                detalles: document.getElementById('quote-details').value.trim(),
+                website: (document.getElementById('quote-website') || {}).value || ''
+            };
 
-            const whatsappUrl = `https://wa.me/51957399289?text=${message}`;
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>Enviando...</span>';
+            feedback.classList.add('hidden');
 
-            alert('¡Muchas gracias por contactarnos, ' + name + '! Te redirigiremos a WhatsApp para atenderte de forma inmediata.');
-            closeQuoteModal();
-            document.getElementById('quote-form').reset();
-            window.open(whatsappUrl, '_blank');
+            try {
+                const res = await fetch('enviar-contacto.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                feedback.className = data.ok
+                    ? 'text-xs font-medium rounded-xl px-4 py-3 bg-mint/15 border border-mint/40 text-mint'
+                    : 'text-xs font-medium rounded-xl px-4 py-3 bg-red-500/15 border border-red-500/40 text-red-300';
+                feedback.textContent = data.message || (data.ok ? 'Mensaje enviado correctamente.' : 'No se pudo enviar el mensaje.');
+
+                if (data.ok) {
+                    form.reset();
+                    setTimeout(() => {
+                        closeQuoteModal();
+                        feedback.classList.add('hidden');
+                    }, 2200);
+                }
+            } catch (err) {
+                feedback.className = 'text-xs font-medium rounded-xl px-4 py-3 bg-red-500/15 border border-red-500/40 text-red-300';
+                feedback.textContent = 'Error de conexión al enviar el correo. Inténtalo nuevamente o escríbenos por WhatsApp.';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                lucide.createIcons();
+            }
         }
 
         // Portfolio filter handler

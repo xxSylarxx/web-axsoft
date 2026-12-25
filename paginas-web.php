@@ -386,7 +386,9 @@
                     <label class="block text-xs font-medium text-gray-300 mb-1">Detalles del Requerimiento</label>
                     <textarea id="quote-details" rows="3" placeholder="¿Qué tipo de sitio web necesitas?..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-mint"></textarea>
                 </div>
-                <button type="submit" class="w-full py-3.5 rounded-full bg-mint text-black font-bold text-sm hover:bg-mint-dark transition-colors shadow-[0_0_20px_rgba(0,229,153,0.35)] mt-2 flex items-center justify-center gap-2">
+                <input type="text" id="quote-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+                <div id="quote-feedback" class="hidden text-xs font-medium rounded-xl px-4 py-3"></div>
+                <button type="submit" id="quote-submit-btn" class="w-full py-3.5 rounded-full bg-mint text-black font-bold text-sm hover:bg-mint-dark transition-colors shadow-[0_0_20px_rgba(0,229,153,0.35)] mt-2 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
                     <span>Enviar Requerimiento</span>
                     <i data-lucide="send" class="w-4 h-4"></i>
                 </button>
@@ -396,12 +398,6 @@
 
     <script>
         lucide.createIcons();
-
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        if (menuBtn) {
-            menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-        }
 
         function openQuoteModal() {
             document.getElementById('quote-modal').classList.remove('hidden');
@@ -413,26 +409,55 @@
             document.body.style.overflow = 'auto';
         }
 
-        function handleFormSubmit(e) {
+        async function handleFormSubmit(e) {
             e.preventDefault();
-            const name = document.getElementById('quote-name').value;
-            const company = document.getElementById('quote-company').value || 'Particular';
-            const phone = document.getElementById('quote-phone').value;
-            const email = document.getElementById('quote-email').value;
-            const service = document.getElementById('quote-service').value;
-            const details = document.getElementById('quote-details').value || 'Sin detalles';
+            const form = document.getElementById('quote-form');
+            const btn = document.getElementById('quote-submit-btn');
+            const feedback = document.getElementById('quote-feedback');
 
-            const message = `*Cotización desde la Web AxSoft - ${service}*%0A%0A` +
-                            `*Nombre:* ${encodeURIComponent(name)}%0A` +
-                            `*Empresa:* ${encodeURIComponent(company)}%0A` +
-                            `*Teléfono:* ${encodeURIComponent(phone)}%0A` +
-                            `*Correo:* ${encodeURIComponent(email)}%0A` +
-                            `*Detalles:* ${encodeURIComponent(details)}`;
+            const payload = {
+                nombre: document.getElementById('quote-name').value.trim(),
+                empresa: document.getElementById('quote-company').value.trim(),
+                telefono: document.getElementById('quote-phone').value.trim(),
+                correo: document.getElementById('quote-email').value.trim(),
+                servicio: document.getElementById('quote-service').value,
+                detalles: document.getElementById('quote-details').value.trim(),
+                website: (document.getElementById('quote-website') || {}).value || ''
+            };
 
-            const whatsappUrl = `https://wa.me/51957399289?text=${message}`;
-            alert('¡Gracias ' + name + '! Te conectaremos con nuestro asesor vía WhatsApp.');
-            closeQuoteModal();
-            window.open(whatsappUrl, '_blank');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>Enviando...</span>';
+            feedback.classList.add('hidden');
+
+            try {
+                const res = await fetch('enviar-contacto.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                feedback.className = data.ok
+                    ? 'text-xs font-medium rounded-xl px-4 py-3 bg-mint/15 border border-mint/40 text-mint'
+                    : 'text-xs font-medium rounded-xl px-4 py-3 bg-red-500/15 border border-red-500/40 text-red-300';
+                feedback.textContent = data.message || (data.ok ? 'Mensaje enviado correctamente.' : 'No se pudo enviar el mensaje.');
+
+                if (data.ok) {
+                    form.reset();
+                    setTimeout(() => {
+                        closeQuoteModal();
+                        feedback.classList.add('hidden');
+                    }, 2200);
+                }
+            } catch (err) {
+                feedback.className = 'text-xs font-medium rounded-xl px-4 py-3 bg-red-500/15 border border-red-500/40 text-red-300';
+                feedback.textContent = 'Error de conexión al enviar el correo. Inténtalo nuevamente o escríbenos por WhatsApp.';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                lucide.createIcons();
+            }
         }
 
         document.addEventListener('keydown', (e) => {
