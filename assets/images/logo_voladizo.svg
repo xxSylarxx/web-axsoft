@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" role="img" aria-label="Voladizo Diseño y Construcción">
+  <g transform="translate(8, 4)">
+    <!-- Símbolo exacto de C:\wamp642025\www\voladizo\images\iconos\logo1.svg -->
+    <polygon fill="#5ea85b" points="11.14 201.6 0 192.74 130.86 128.17 148.29 155.03 11.14 201.6"/>
+    <path fill="#1d1d1b" d="m151.78,153.87c-5.83-9.04-11.66-18.09-17.49-27.13l142.86,12-40,23.14c-28.45-2.67-56.91-5.34-85.36-8.01Z"/>
+    <path fill="none" stroke="#1d1d1b" stroke-miterlimit="10" stroke-width="5" d="m219.57,133.31c0-1.29,1.71-106.71,1.71-106.71l35.57-24.43,47.57,12.86-.86,128.14-64.71,36.43-84.43-2.57"/>
+    <polyline fill="none" stroke="#5ea85b" stroke-miterlimit="10" stroke-width="5" points="305.71 147.46 240.14 184.74 160 182.6"/>
+  </g>
+  <text x="336" y="114" font-family="'Plus Jakarta Sans', 'Arial Narrow', Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="3" fill="#1d1d1b">VOLADIZO</text>
+  <text x="338" y="150" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="2.2" fill="#525252">DISEÑO Y CONSTRUCCIÓN</text>
+</svg>

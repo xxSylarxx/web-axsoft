@@ -169,36 +169,55 @@
 
                 <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <!-- Feature 1 -->
-                    <div class="bg-[#fbfcfd] border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                        <div class="w-12 h-12 rounded-xl bg-[#e6fbf4] text-[#00b87a] flex items-center justify-center mb-4">
-                            <i data-lucide="palette" class="w-6 h-6"></i>
+                    <div class="bg-[#fbfcfd] hover:bg-white border border-gray-100 hover:border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all group">
+                        <div class="flex items-start justify-between mb-5">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-8 h-8">
+                                <path d="M12 3a9 9 0 100 18 1.8 1.8 0 001.8-1.8c0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2a1.8 1.8 0 011.8-1.8h2.1A4.3 4.3 0 0021 10.7C21 6.4 17 3 12 3z" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+                                <circle cx="8" cy="10" r="1.4" fill="#00e599"/>
+                                <circle cx="12" cy="7.5" r="1.4" fill="#047857"/>
+                                <circle cx="16" cy="10" r="1.4" fill="#00e599"/>
+                            </svg>
+                            <span class="text-[11px] font-bold tracking-widest text-gray-300 group-hover:text-[#047857] transition-colors">01</span>
                         </div>
                         <h3 class="text-base font-bold text-[#0f172a] mb-1">Diseño Personalizado</h3>
                         <p class="text-xs text-gray-500 leading-relaxed">Cada sitio es único y refleja la identidad corporativa y valores de tu marca.</p>
                     </div>
 
                     <!-- Feature 2 -->
-                    <div class="bg-[#fbfcfd] border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                        <div class="w-12 h-12 rounded-xl bg-[#ebf3fe] text-[#2563eb] flex items-center justify-center mb-4">
-                            <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    <div class="bg-[#fbfcfd] hover:bg-white border border-gray-100 hover:border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all group">
+                        <div class="flex items-start justify-between mb-5">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-8 h-8">
+                                <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" stroke="#0f172a" stroke-width="1.5"/>
+                                <rect x="9" y="5.5" width="6" height="10.5" rx="1" fill="#00e599" fill-opacity="0.3" stroke="#047857" stroke-width="1.3"/>
+                                <path d="M10.5 18.5h3" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="text-[11px] font-bold tracking-widest text-gray-300 group-hover:text-[#047857] transition-colors">02</span>
                         </div>
                         <h3 class="text-base font-bold text-[#0f172a] mb-1">Responsive Design</h3>
                         <p class="text-xs text-gray-500 leading-relaxed">Visualización impecable en cualquier dispositivo y resolución.</p>
                     </div>
 
                     <!-- Feature 3 -->
-                    <div class="bg-[#fbfcfd] border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                        <div class="w-12 h-12 rounded-xl bg-[#fef2e8] text-[#ea580c] flex items-center justify-center mb-4">
-                            <i data-lucide="zap" class="w-6 h-6"></i>
+                    <div class="bg-[#fbfcfd] hover:bg-white border border-gray-100 hover:border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all group">
+                        <div class="flex items-start justify-between mb-5">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-8 h-8">
+                                <path d="M13.2 2.5L4.5 13.2h6.8L10.8 21.5l8.7-10.7h-6.8l.5-8.3z" fill="#00e599" fill-opacity="0.28" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="text-[11px] font-bold tracking-widest text-gray-300 group-hover:text-[#047857] transition-colors">03</span>
                         </div>
                         <h3 class="text-base font-bold text-[#0f172a] mb-1">Carga Rápida</h3>
                         <p class="text-xs text-gray-500 leading-relaxed">Rendimiento optimizado para que los usuarios no abandonen tu web.</p>
                     </div>
 
                     <!-- Feature 4 -->
-                    <div class="bg-[#fbfcfd] border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                        <div class="w-12 h-12 rounded-xl bg-[#f3e8ff] text-[#9333ea] flex items-center justify-center mb-4">
-                            <i data-lucide="search" class="w-6 h-6"></i>
+                    <div class="bg-[#fbfcfd] hover:bg-white border border-gray-100 hover:border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all group">
+                        <div class="flex items-start justify-between mb-5">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-8 h-8">
+                                <circle cx="10.5" cy="10.5" r="6.5" fill="#00e599" fill-opacity="0.22" stroke="#0f172a" stroke-width="1.5"/>
+                                <path d="M15.5 15.5L20.5 20.5" stroke="#0f172a" stroke-width="1.7" stroke-linecap="round"/>
+                                <path d="M8 12l1.8-2 1.6 1.2 2.2-2.7" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="text-[11px] font-bold tracking-widest text-gray-300 group-hover:text-[#047857] transition-colors">04</span>
                         </div>
                         <h3 class="text-base font-bold text-[#0f172a] mb-1">SEO Integrado</h3>
                         <p class="text-xs text-gray-500 leading-relaxed">Buenas prácticas de posicionamiento orgánico en Google desde el día uno.</p>
@@ -224,57 +243,69 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
                 <!-- Beneficio 1 -->
-                <div class="p-7 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-mint/50 transition-colors">
-                    <div class="w-10 h-10 rounded-lg bg-mint/10 text-mint flex items-center justify-center mb-4">
-                        <i data-lucide="users" class="w-5 h-5"></i>
-                    </div>
+                <div class="border-t border-white/10 pt-6">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-6 h-6 mb-4">
+                        <circle cx="9" cy="8.5" r="3" fill="#00e599" fill-opacity="0.25" stroke="#00e599" stroke-width="1.5"/>
+                        <path d="M3.5 19.5a5.5 5.5 0 0111 0" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="16.5" cy="9.5" r="2.2" stroke="#e2e8f0" stroke-width="1.4"/>
+                        <path d="M16 19.5h4.5a4 4 0 00-4-4" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
                     <h3 class="text-lg font-bold mb-2">Atrae Más Clientes</h3>
                     <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Un sitio web formal y bien estructurado genera confianza inmediata y multiplica las consultas comerciales.</p>
                 </div>
 
                 <!-- Beneficio 2 -->
-                <div class="p-7 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-mint/50 transition-colors">
-                    <div class="w-10 h-10 rounded-lg bg-mint/10 text-mint flex items-center justify-center mb-4">
-                        <i data-lucide="trending-up" class="w-5 h-5"></i>
-                    </div>
+                <div class="border-t border-white/10 pt-6">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-6 h-6 mb-4">
+                        <path d="M3.5 17.5l5.5-5.5 4 3.5 7.5-8.5" stroke="#00e599" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M15.5 7h5v5" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                     <h3 class="text-lg font-bold mb-2">Mejores Resultados de Venta</h3>
                     <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Estructura pensada para guiar al visitante hacia la acción: llamada telefónica, mensaje a WhatsApp o cotización.</p>
                 </div>
 
                 <!-- Beneficio 3 -->
-                <div class="p-7 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-mint/50 transition-colors">
-                    <div class="w-10 h-10 rounded-lg bg-mint/10 text-mint flex items-center justify-center mb-4">
-                        <i data-lucide="shield-check" class="w-5 h-5"></i>
-                    </div>
+                <div class="border-t border-white/10 pt-6">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-6 h-6 mb-4">
+                        <path d="M12 3l7.5 3v5.5c0 4.8-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.7-7.5-9.5V6L12 3z" fill="#00e599" fill-opacity="0.18" stroke="#e2e8f0" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M9 12l2 2 4-4" stroke="#00e599" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                     <h3 class="text-lg font-bold mb-2">Seguridad Total (SSL)</h3>
                     <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Certificado de seguridad SSL incluido para proteger los datos de tus visitantes y cumplir las normas de Google.</p>
                 </div>
 
                 <!-- Beneficio 4 -->
-                <div class="p-7 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-mint/50 transition-colors">
-                    <div class="w-10 h-10 rounded-lg bg-mint/10 text-mint flex items-center justify-center mb-4">
-                        <i data-lucide="sliders" class="w-5 h-5"></i>
-                    </div>
+                <div class="border-t border-white/10 pt-6">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-6 h-6 mb-4">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="9" cy="7" r="2" fill="#00e599" stroke="#00e599" stroke-width="1.2"/>
+                        <circle cx="15" cy="12" r="2" fill="#00e599" stroke="#00e599" stroke-width="1.2"/>
+                        <circle cx="10.5" cy="17" r="2" fill="#00e599" stroke="#00e599" stroke-width="1.2"/>
+                    </svg>
                     <h3 class="text-lg font-bold mb-2">Fácil de Administrar</h3>
                     <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Opciones de autogestión para actualizar contenidos, fotos y servicios fácilmente.</p>
                 </div>
 
                 <!-- Beneficio 5 -->
-                <div class="p-7 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-mint/50 transition-colors">
-                    <div class="w-10 h-10 rounded-lg bg-mint/10 text-mint flex items-center justify-center mb-4">
-                        <i data-lucide="maximize" class="w-5 h-5"></i>
-                    </div>
+                <div class="border-t border-white/10 pt-6">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-6 h-6 mb-4">
+                        <rect x="4" y="12" width="8" height="8" rx="1.8" stroke="#e2e8f0" stroke-width="1.5"/>
+                        <path d="M14 4h6v6M20 4l-6.5 6.5" stroke="#00e599" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                     <h3 class="text-lg font-bold mb-2">Escalable y Flexible</h3>
                     <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Tu web puede crecer con el tiempo: añadir carrito de compras, facturación o área de clientes.</p>
                 </div>
 
                 <!-- Beneficio 6 -->
-                <div class="p-7 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-mint/50 transition-colors">
-                    <div class="w-10 h-10 rounded-lg bg-mint/10 text-mint flex items-center justify-center mb-4">
-                        <i data-lucide="life-buoy" class="w-5 h-5"></i>
-                    </div>
+                <div class="border-t border-white/10 pt-6">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-6 h-6 mb-4">
+                        <path d="M4.5 12a7.5 7.5 0 0115 0" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"/>
+                        <rect x="3.5" y="12" width="3.5" height="6" rx="1.5" fill="#00e599" fill-opacity="0.28" stroke="#00e599" stroke-width="1.4"/>
+                        <rect x="17" y="12" width="3.5" height="6" rx="1.5" fill="#00e599" fill-opacity="0.28" stroke="#00e599" stroke-width="1.4"/>
+                        <path d="M19 18v1a2 2 0 01-2 2h-3" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
                     <h3 class="text-lg font-bold mb-2">Soporte Continuo</h3>
                     <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Asistencia técnica especializada, respaldos de seguridad y mantenimiento preventivo garantizado.</p>
                 </div>

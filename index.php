@@ -200,6 +200,11 @@
             will-change: transform;
         }
 
+        .hero-mini-plane {
+            transform: perspective(1000px) rotateY(354deg) rotateX(7deg) rotateZ(2.2deg) skewX(357deg);
+            transform-origin: left center;
+        }
+
         .hero-phone-overlay {
             position: absolute;
             left: 61.8%;
@@ -314,6 +319,189 @@
             opacity: 1;
             transform: scale(1.05);
         }
+
+        /* Tarjetas Bento con muescas cóncavas para Blog & Novedades */
+        .blog-tab-notch {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: #ffffff;
+            padding: 4px 24px 12px 6px;
+            border-bottom-right-radius: 22px;
+            z-index: 20;
+        }
+        .blog-tab-notch::before {
+            content: "";
+            position: absolute;
+            bottom: -22px;
+            left: 0;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 100% 100%, transparent 22px, #ffffff 22.5px);
+            pointer-events: none;
+        }
+        .blog-tab-notch::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: -22px;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 100% 100%, transparent 22px, #ffffff 22.5px);
+            pointer-events: none;
+        }
+
+        .blog-cta-notch {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #ffffff;
+            padding: 10px 2px 2px 14px;
+            border-top-left-radius: 24px;
+            z-index: 20;
+        }
+        .blog-cta-notch::before {
+            content: "";
+            position: absolute;
+            top: -22px;
+            right: 0;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 0 0, transparent 22px, #ffffff 22.5px);
+            pointer-events: none;
+        }
+        .blog-cta-notch::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: -22px;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 0 0, transparent 22px, #ffffff 22.5px);
+            pointer-events: none;
+        }
+
+        /* Tarjetas Bento con muescas cóncavas para Nuestros Servicios */
+        .service-tab-notch {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: #ffffff;
+            padding: 2px 22px 12px 2px;
+            border-bottom-right-radius: 22px;
+            z-index: 20;
+        }
+        .service-tab-notch::before {
+            content: "";
+            position: absolute;
+            bottom: -22px;
+            left: 0;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 100% 100%, transparent 22px, #ffffff 22.5px);
+            pointer-events: none;
+        }
+        .service-tab-notch::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: -22px;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 100% 100%, transparent 22px, #ffffff 22.5px);
+            pointer-events: none;
+        }
+
+        .service-cta-notch {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #ffffff;
+            padding: 10px 2px 2px 14px;
+            border-top-left-radius: 24px;
+            z-index: 20;
+        }
+        .service-cta-notch::before {
+            content: "";
+            position: absolute;
+            top: -22px;
+            right: 0;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 0 0, transparent 22px, #ffffff 22.5px);
+            pointer-events: none;
+        }
+        .service-cta-notch::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: -22px;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 0 0, transparent 22px, #ffffff 22.5px);
+            pointer-events: none;
+        }
+
+        /* Tarjetas Bento con muescas cóncavas para Blog & Novedades */
+        .blog-tab-notch {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: #ffffff;
+            padding: 4px 24px 12px 6px;
+            border-bottom-right-radius: 22px;
+            z-index: 20;
+        }
+        .blog-tab-notch::before {
+            content: "";
+            position: absolute;
+            bottom: -22px;
+            left: 0;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 100% 100%, transparent 22px, #ffffff 22.5px);
+            pointer-events: none;
+        }
+        .blog-tab-notch::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: -22px;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 100% 100%, transparent 22px, #ffffff 22.5px);
+            pointer-events: none;
+        }
+
+        .blog-cta-notch {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #ffffff;
+            padding: 10px 2px 2px 14px;
+            border-top-left-radius: 24px;
+            z-index: 20;
+        }
+        .blog-cta-notch::before {
+            content: "";
+            position: absolute;
+            top: -22px;
+            right: 0;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 0 0, transparent 22px, #ffffff 22.5px);
+            pointer-events: none;
+        }
+        .blog-cta-notch::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: -22px;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 0 0, transparent 22px, #ffffff 22.5px);
+            pointer-events: none;
+        }
     </style>
 </head>
 <body class="selection:bg-mint selection:text-black">
@@ -331,52 +519,43 @@
                 
                 <!-- Left Column: Copy & Actions (col-span 6) -->
                 <div class="lg:col-span-6 space-y-6 z-20">
-
-                    <!-- Animated Pill Badge with Shimmer -->
-                    <div class="hero-anim-up hero-delay-1 inline-flex">
-                        <span class="hero-shimmer-wrap inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-mint/10 border border-mint/25 text-mint text-[11px] sm:text-xs font-bold uppercase tracking-wider">
-                            <span class="w-1.5 h-1.5 rounded-full bg-mint animate-pulse"></span>
-                            Diseño Web &bull; E-Commerce &bull; Facturación SUNAT
-                        </span>
-                    </div>
                     
-                    <!-- Main Headline (staggered lines) -->
-                    <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-bold text-white tracking-tight leading-[1.13] text-balance">
-                        <span class="block hero-anim-up hero-delay-2">Web, tienda virtual y facturación SUNAT</span>
-                        <span class="block text-mint hero-anim-up hero-delay-3">con un solo proveedor.</span>
+                    <!-- Main Headline -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.14] text-balance">
+                        Web, tienda virtual y facturación SUNAT <span class="text-mint">con un solo proveedor.</span>
                     </h1>
 
                     <!-- Paragraph description -->
-                    <p class="hero-anim-up hero-delay-4 text-gray-300 text-base max-w-[490px] leading-relaxed">
+                    <p class="text-gray-300 text-base max-w-[480px] leading-relaxed">
                         En <strong>AxSoft SYSTEM</strong> creamos páginas web, tiendas virtuales, facturación electrónica y correos corporativos para que tu negocio venda y facture en línea.
                     </p>
 
                     <!-- CTAs -->
-                    <div class="hero-anim-up hero-delay-5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-1">
-                        <!-- Primary Button: Escribir por WhatsApp (with Shimmer) -->
-                        <a href="https://wa.me/51957399289?text=Hola%20AxSoft,%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp (se abre en una pestaña nueva)" class="hero-shimmer-wrap inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-mint hover:bg-mint-dark text-black font-bold text-[14px] tracking-wide shadow-[0_8px_28px_rgba(0,229,153,0.3)] hover:-translate-y-0.5 transition-[background-color,transform] duration-200 motion-reduce:transition-none motion-reduce:hover:transform-none">
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-2">
+                        <!-- Primary Button: Escribir por WhatsApp -->
+                        <a href="https://wa.me/51957399289?text=Hola%20AxSoft,%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp (se abre en una pestaña nueva)" class="hero-shimmer-wrap inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-mint hover:bg-mint-dark text-black font-bold text-[14px] tracking-wide shadow-[0_8px_24px_rgba(0,229,153,0.25)] hover:-translate-y-0.5 transition-[background-color,transform] duration-200 motion-reduce:transition-none motion-reduce:hover:transform-none">
                             <span>Escribir por WhatsApp</span>
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="w-4 h-4"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                         </a>
 
                         <!-- Secondary Button: Ver Servicios -->
-                        <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-white/20 hover:border-mint text-white hover:text-mint font-medium text-[14px] transition-colors">
+                        <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full border border-white/20 hover:border-mint text-white hover:text-mint font-medium text-[14px] transition-colors">
                             <span>Ver Servicios</span>
                             <i data-lucide="arrow-down" class="w-4 h-4"></i>
                         </a>
                     </div>
 
-                    <!-- Servicios (staggered) -->
-                    <ul class="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-gray-300">
-                        <li class="hero-anim-up hero-delay-5 flex items-center gap-2">
+                    <!-- Servicios -->
+                    <ul class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-gray-300">
+                        <li class="flex items-center gap-2">
                             <i data-lucide="check-circle-2" class="w-4 h-4 text-mint" aria-hidden="true"></i>
                             <span>Páginas web y tiendas virtuales</span>
                         </li>
-                        <li class="hero-anim-up hero-delay-6 flex items-center gap-2">
+                        <li class="flex items-center gap-2">
                             <i data-lucide="check-circle-2" class="w-4 h-4 text-mint" aria-hidden="true"></i>
                             <span>Facturación electrónica SUNAT</span>
                         </li>
-                        <li class="hero-anim-up hero-delay-7 flex items-center gap-2">
+                        <li class="flex items-center gap-2">
                             <i data-lucide="check-circle-2" class="w-4 h-4 text-mint" aria-hidden="true"></i>
                             <span>Correos corporativos</span>
                         </li>
@@ -391,36 +570,62 @@
                         <!-- Ambient Mint Halo Glow -->
                         <div class="absolute -inset-4 rounded-full bg-mint/[0.08] blur-3xl pointer-events-none"></div>
 
-                        <!-- EMERGING FLOATING CARD 1 (Top-Left) -->
-                        <div class="hero-card-left hidden sm:block absolute left-2 top-12 z-30 w-[178px] rounded-2xl bg-[#0a1d19]/92 border border-mint/25 backdrop-blur-md p-3 shadow-[0_22px_45px_rgba(0,0,0,0.55)]">
-                            <div class="flex items-center justify-between mb-1.5">
-                                <span class="text-[9px] font-semibold text-gray-400 uppercase tracking-wider">Rendimiento SEO</span>
-                                <span class="inline-flex items-center text-[9px] font-bold text-mint bg-mint/10 px-1.5 py-0.5 rounded-full">99/100</span>
-                            </div>
-                            <div class="flex items-baseline gap-1.5">
-                                <span class="text-base font-extrabold text-white">+42%</span>
-                                <span class="text-[10px] text-mint font-semibold">Consultas</span>
-                            </div>
-                            <div class="mt-1.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                                <div class="h-full w-[86%] rounded-full bg-gradient-to-r from-emerald-400 to-mint"></div>
+                        <!-- MINIATURA FLOTANTE 1 (En el mismo plano 3D que la pantalla de la laptop, sin tapar el borde) -->
+                        <div class="hero-mini-plane hidden sm:block absolute left-[68.5%] top-[16%] z-20 w-[176px]">
+                            <div class="hero-card-right rounded-xl bg-white text-[#0f172a] p-2.5 shadow-[0_20px_45px_rgba(0,0,0,0.48)]">
+                                <div class="grid grid-cols-12 gap-2 items-center">
+                                    <div class="col-span-7 space-y-1">
+                                        <p class="text-[8.5px] font-extrabold leading-tight text-[#0f172a]">
+                                            Equipo experto en <span class="text-[#047857]">soluciones web</span>
+                                        </p>
+                                        <p class="text-[6px] text-gray-500 leading-snug">
+                                            Diseño a medida, tiendas online y sistemas SUNAT.
+                                        </p>
+                                        <div class="space-y-0.5 pt-0.5">
+                                            <div class="flex items-center gap-1 text-[6px] font-semibold text-gray-700">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-mint inline-block shrink-0"></span>
+                                                <span>100% Responsive</span>
+                                            </div>
+                                            <div class="flex items-center gap-1 text-[6px] font-semibold text-gray-700">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-mint inline-block shrink-0"></span>
+                                                <span>Soporte en Perú</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-span-5 relative rounded-lg bg-gradient-to-br from-[#061c17] to-[#0b2f26] h-[60px] p-1.5 flex flex-col justify-end overflow-hidden">
+                                        <div class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-mint/20 blur-sm"></div>
+                                        <div class="rounded-md bg-mint px-1 py-1 text-center shadow-sm">
+                                            <span class="block text-[9.5px] font-extrabold text-[#06110f] leading-none">8+</span>
+                                            <span class="block text-[5px] font-bold text-[#06110f]/80 uppercase tracking-tight">Años exp.</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- EMERGING FLOATING CARD 2 (Top-Right) -->
-                        <div class="hero-card-right absolute right-2 sm:right-4 top-8 sm:top-12 z-30 w-[180px] sm:w-[205px] rounded-2xl bg-[#0a1d19]/92 border border-white/15 backdrop-blur-md p-3 shadow-[0_24px_50px_rgba(0,0,0,0.6)]">
-                            <div class="flex items-center gap-2 mb-1.5">
-                                <span class="w-2 h-2 rounded-full bg-mint animate-pulse"></span>
-                                <span class="text-[10px] font-bold text-white tracking-wide">SUNAT Electrónica</span>
-                                <span class="ml-auto text-[9px] text-mint font-semibold">En vivo</span>
-                            </div>
-                            <div class="space-y-1">
-                                <div class="flex items-center justify-between text-[9px] bg-white/[0.04] rounded-lg px-2 py-1 border border-white/5">
-                                    <span class="text-gray-300 font-medium">F001-0482</span>
-                                    <span class="text-mint font-bold">Aceptada</span>
+                        <!-- MINIATURA FLOTANTE 2 (Debajo de la 1, paralela a la pantalla de la laptop) -->
+                        <div class="hero-mini-plane hidden sm:block absolute left-[67.5%] top-[34.5%] z-20 w-[170px]">
+                            <div class="hero-card-right rounded-xl bg-white text-[#0f172a] p-2.5 shadow-[0_20px_45px_rgba(0,0,0,0.48)]" style="animation-delay: 1.05s, 1.9s;">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[7px] font-extrabold uppercase tracking-wider text-gray-400">Portafolio</span>
+                                    <span class="text-[7px] font-bold text-[#047857]">Proyectos &rarr;</span>
                                 </div>
-                                <div class="flex items-center justify-between text-[9px] bg-white/[0.04] rounded-lg px-2 py-1 border border-white/5">
-                                    <span class="text-gray-300 font-medium">B001-1920</span>
-                                    <span class="text-mint font-bold">S/ 1,450</span>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <div class="rounded-lg bg-[#f4f7f6] p-1.5">
+                                        <div class="h-8 rounded bg-gradient-to-br from-[#06110f] to-[#0e2d25] mb-1 p-1 flex flex-col justify-between">
+                                            <span class="w-5 h-1 rounded-full bg-mint/80 block"></span>
+                                            <span class="w-8 h-1 rounded-full bg-white/30 block"></span>
+                                        </div>
+                                        <span class="block text-[6.5px] font-bold text-[#0f172a] leading-tight">Tienda Online</span>
+                                    </div>
+                                    <div class="rounded-lg bg-[#f4f7f6] p-1.5">
+                                        <div class="h-8 rounded bg-gradient-to-br from-[#0b2720] to-[#04110e] mb-1 p-1 flex items-end gap-0.5">
+                                            <span class="flex-1 h-2 bg-mint/40 rounded-t-sm"></span>
+                                            <span class="flex-1 h-4 bg-mint/70 rounded-t-sm"></span>
+                                            <span class="flex-1 h-5 bg-mint rounded-t-sm"></span>
+                                        </div>
+                                        <span class="block text-[6.5px] font-bold text-[#0f172a] leading-tight">Sistema SUNAT</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -568,7 +773,7 @@
                                         <div class="p-1.5 bg-[#041411] text-white space-y-1">
                                             <div class="rounded bg-mint/15 border border-mint/30 p-1.5">
                                                 <span class="text-[6px] font-bold text-mint block">Nueva Venta</span>
-                                                <span class="text-[7px] font-bold text-white">S/ 490.00</span>
+                                                <span class="text-[6.5px] font-bold text-white whitespace-nowrap">S/ 490.00</span>
                                             </div>
                                             <div class="rounded bg-white/[0.05] border border-white/10 p-1.5">
                                                 <span class="text-[6px] text-mint font-bold block">SSL Activo</span>
@@ -614,112 +819,139 @@
                 </div>
             </div>
 
-            <!-- 4 Services Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- 4 Services Cards (2x2 Bento con muescas cóncavas sin recorte) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8">
                 
                 <!-- Card 1: Páginas Web -->
-                <div class="bg-[#fbfcfd] hover:bg-white rounded-[24px] p-8 border border-gray-100/90 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="w-[52px] h-[52px] rounded-full bg-[#e6fbf4] text-[#00b87a] flex items-center justify-center mb-7 group-hover:scale-110 transition-transform">
-                            <i data-lucide="layout" class="w-6 h-6 stroke-[2]"></i>
-                        </div>
-                        <h3 class="text-[18px] font-bold text-[#0f172a] mb-3 leading-snug">
-                            <a href="paginas-web.php" class="hover:text-[#047857] transition-colors">
-                                Páginas Web<br>Corporativas
-                            </a>
+                <article class="relative rounded-tl-none rounded-tr-[26px] rounded-bl-[26px] rounded-br-none overflow-hidden bg-[#06110f] aspect-[16/10] sm:aspect-[16/9.4] shadow-[0_14px_38px_rgba(15,23,42,0.08)] group">
+                    <img src="assets/images/service-paginas-web.jpg?v=3" alt="Páginas Web Corporativas" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06110f]/85 via-[#06110f]/25 to-[#06110f]/10"></div>
+
+                    <!-- Top-Left Cutout Title Tab -->
+                    <div class="blog-tab-notch">
+                        <h3 class="text-lg sm:text-[22px] font-extrabold text-[#0f172a] tracking-tight leading-none">
+                            Páginas Web
                         </h3>
-                        <p class="text-[#6b7280] text-[13px] leading-relaxed mb-6">
-                            Sitios modernos, rápidos y optimizados para celulares y tablets. Máximo impacto visual y posicionamiento en Google (SEO).
-                        </p>
                     </div>
-                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
-                        <a href="paginas-web.php" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857] hover:text-[#065f46] transition-colors">
-                            <span>Ver detalles</span>
-                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+
+                    <!-- Bottom-Left Frosted Feature Pills -->
+                    <div class="absolute left-5 bottom-5 z-10 flex flex-wrap gap-2 max-w-[54%]">
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">Responsive</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">SEO Google</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">Carga Rápida</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">WhatsApp</span>
+                    </div>
+
+                    <!-- Bottom-Right Cutout Action Button -->
+                    <div class="blog-cta-notch">
+                        <a href="paginas-web.php" class="inline-flex items-center gap-1.5 group/btn">
+                            <span class="px-4 sm:px-5 py-2.5 rounded-full bg-[#06110f] group-hover/btn:bg-[#047857] text-white text-xs sm:text-[13px] font-bold transition-colors">
+                                Ver detalles
+                            </span>
+                            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-mint group-hover/btn:bg-mint-dark text-[#06110f] flex items-center justify-center transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+                            </span>
                         </a>
-                        <button onclick="openQuoteWithService('Páginas Web')" class="text-xs font-semibold text-gray-500 hover:text-black transition-colors">
-                            Cotizar
-                        </button>
                     </div>
-                </div>
+                </article>
 
                 <!-- Card 2: Tiendas Virtuales -->
-                <div class="bg-[#fbfcfd] hover:bg-white rounded-[24px] p-8 border border-gray-100/90 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="w-[52px] h-[52px] rounded-full bg-[#ebf3fe] text-[#2563eb] flex items-center justify-center mb-7 group-hover:scale-110 transition-transform">
-                            <i data-lucide="shopping-cart" class="w-6 h-6 stroke-[2]"></i>
-                        </div>
-                        <h3 class="text-[18px] font-bold text-[#0f172a] mb-3 leading-snug">
-                            <a href="tiendas-virtuales.php" class="hover:text-[#2563eb] transition-colors">
-                                Tiendas Virtuales<br>(E-Commerce)
-                            </a>
-                        </h3>
-                        <p class="text-[#6b7280] text-[13px] leading-relaxed mb-6">
-                            Vende tus productos por internet 24/7 con catálogo autogestionable, integración con pasarelas de pago (Yape, Plin, tarjetas) y control de pedidos.
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
-                        <a href="tiendas-virtuales.php" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563eb] hover:text-[#1d4ed8] transition-colors">
-                            <span>Ver detalles</span>
-                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                        </a>
-                        <button onclick="openQuoteWithService('Tiendas Virtuales')" class="text-xs font-semibold text-gray-500 hover:text-black transition-colors">
-                            Cotizar
-                        </button>
-                    </div>
-                </div>
+                <article class="relative rounded-tl-none rounded-tr-[26px] rounded-bl-[26px] rounded-br-none overflow-hidden bg-[#06110f] aspect-[16/10] sm:aspect-[16/9.4] shadow-[0_14px_38px_rgba(15,23,42,0.08)] group">
+                    <img src="assets/images/service-tiendas-virtuales.jpg?v=2" alt="Tiendas Virtuales E-Commerce" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06110f]/85 via-[#06110f]/25 to-[#06110f]/10"></div>
 
-                <!-- Card 3: Facturación Electrónica & Software -->
-                <div class="bg-[#fbfcfd] hover:bg-white rounded-[24px] p-8 border border-gray-100/90 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="w-[52px] h-[52px] rounded-full bg-[#fef2e8] text-[#c2410c] flex items-center justify-center mb-7 group-hover:scale-110 transition-transform">
-                            <i data-lucide="receipt" class="w-6 h-6 stroke-[2]"></i>
-                        </div>
-                        <h3 class="text-[18px] font-bold text-[#0f172a] mb-3 leading-snug">
-                            <a href="facturacion-electronica.php" class="hover:text-[#c2410c] transition-colors">
-                                Facturación Electrónica<br>&amp; Software Web
-                            </a>
+                    <!-- Top-Left Cutout Title Tab -->
+                    <div class="blog-tab-notch">
+                        <h3 class="text-lg sm:text-[22px] font-extrabold text-[#0f172a] tracking-tight leading-none">
+                            Tiendas Virtuales
                         </h3>
-                        <p class="text-[#6b7280] text-[13px] leading-relaxed mb-6">
-                            Sistemas a medida para emisión de boletas y facturas validadas por SUNAT, control de inventario en tiempo real, compras y reportes financieros.
-                        </p>
                     </div>
-                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
-                        <a href="facturacion-electronica.php" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#c2410c] hover:text-[#9a3412] transition-colors">
-                            <span>Ver detalles</span>
-                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+
+                    <!-- Bottom-Left Frosted Feature Pills -->
+                    <div class="absolute left-5 bottom-5 z-10 flex flex-wrap gap-2 max-w-[54%]">
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">Yape &amp; Plin</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">Tarjetas</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">Catálogo 24/7</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">Pedidos</span>
+                    </div>
+
+                    <!-- Bottom-Right Cutout Action Button -->
+                    <div class="blog-cta-notch">
+                        <a href="tiendas-virtuales.php" class="inline-flex items-center gap-1.5 group/btn">
+                            <span class="px-4 sm:px-5 py-2.5 rounded-full bg-[#06110f] group-hover/btn:bg-[#047857] text-white text-xs sm:text-[13px] font-bold transition-colors">
+                                Ver detalles
+                            </span>
+                            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-mint group-hover/btn:bg-mint-dark text-[#06110f] flex items-center justify-center transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+                            </span>
                         </a>
-                        <button onclick="openQuoteWithService('Facturación Electrónica')" class="text-xs font-semibold text-gray-500 hover:text-black transition-colors">
-                            Cotizar
-                        </button>
                     </div>
-                </div>
+                </article>
+
+                <!-- Card 3: Facturación Electrónica -->
+                <article class="relative rounded-tl-none rounded-tr-[26px] rounded-bl-[26px] rounded-br-none overflow-hidden bg-[#06110f] aspect-[16/10] sm:aspect-[16/9.4] shadow-[0_14px_38px_rgba(15,23,42,0.08)] group">
+                    <img src="assets/images/service-facturacion-sunat.jpg?v=2" alt="Facturación Electrónica SUNAT" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06110f]/85 via-[#06110f]/25 to-[#06110f]/10"></div>
+
+                    <!-- Top-Left Cutout Title Tab -->
+                    <div class="blog-tab-notch">
+                        <h3 class="text-lg sm:text-[22px] font-extrabold text-[#0f172a] tracking-tight leading-none">
+                            Facturación SUNAT
+                        </h3>
+                    </div>
+
+                    <!-- Bottom-Left Frosted Feature Pills -->
+                    <div class="absolute left-5 bottom-5 z-10 flex flex-wrap gap-2 max-w-[54%]">
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">Boletas &amp; Facturas</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">Kardex</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">En la Nube</span>
+                    </div>
+
+                    <!-- Bottom-Right Cutout Action Button -->
+                    <div class="blog-cta-notch">
+                        <a href="facturacion-electronica.php" class="inline-flex items-center gap-1.5 group/btn">
+                            <span class="px-4 sm:px-5 py-2.5 rounded-full bg-[#06110f] group-hover/btn:bg-[#047857] text-white text-xs sm:text-[13px] font-bold transition-colors">
+                                Ver detalles
+                            </span>
+                            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-mint group-hover/btn:bg-mint-dark text-[#06110f] flex items-center justify-center transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+                            </span>
+                        </a>
+                    </div>
+                </article>
 
                 <!-- Card 4: Correos Corporativos -->
-                <div class="bg-[#fbfcfd] hover:bg-white rounded-[24px] p-8 border border-gray-100/90 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="w-[52px] h-[52px] rounded-full bg-[#f3e8ff] text-[#9333ea] flex items-center justify-center mb-7 group-hover:scale-110 transition-transform">
-                            <i data-lucide="mail" class="w-6 h-6 stroke-[2]"></i>
-                        </div>
-                        <h3 class="text-[18px] font-bold text-[#0f172a] mb-3 leading-snug">
-                            <a href="correos-corporativos.php" class="hover:text-[#9333ea] transition-colors">
-                                Correos Corporativos<br>&amp; Hosting Cloud
-                            </a>
+                <article class="relative rounded-tl-none rounded-tr-[26px] rounded-bl-[26px] rounded-br-none overflow-hidden bg-[#06110f] aspect-[16/10] sm:aspect-[16/9.4] shadow-[0_14px_38px_rgba(15,23,42,0.08)] group">
+                    <img src="assets/images/service-correos-corporativos.jpg?v=2" alt="Correos Corporativos Cloud" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06110f]/85 via-[#06110f]/25 to-[#06110f]/10"></div>
+
+                    <!-- Top-Left Cutout Title Tab -->
+                    <div class="blog-tab-notch">
+                        <h3 class="text-lg sm:text-[22px] font-extrabold text-[#0f172a] tracking-tight leading-none">
+                            Correos Corporativos
                         </h3>
-                        <p class="text-[#6b7280] text-[13px] leading-relaxed mb-6">
-                            Cuentas profesionales con tu propio dominio (@tuempresa.com), filtros antispam avanzados, sincronización en móviles y alta seguridad.
-                        </p>
                     </div>
-                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
-                        <a href="correos-corporativos.php" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#9333ea] hover:text-[#7e22ce] transition-colors">
-                            <span>Ver detalles</span>
-                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+
+                    <!-- Bottom-Left Frosted Feature Pills -->
+                    <div class="absolute left-5 bottom-5 z-10 flex flex-wrap gap-2 max-w-[54%]">
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">@tuempresa.pe</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">Antispam</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">SSL/TLS</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] sm:text-xs font-semibold shadow-sm">Móvil &amp; PC</span>
+                    </div>
+
+                    <!-- Bottom-Right Cutout Action Button -->
+                    <div class="blog-cta-notch">
+                        <a href="correos-corporativos.php" class="inline-flex items-center gap-1.5 group/btn">
+                            <span class="px-4 sm:px-5 py-2.5 rounded-full bg-[#06110f] group-hover/btn:bg-[#047857] text-white text-xs sm:text-[13px] font-bold transition-colors">
+                                Ver detalles
+                            </span>
+                            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-mint group-hover/btn:bg-mint-dark text-[#06110f] flex items-center justify-center transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+                            </span>
                         </a>
-                        <button onclick="openQuoteWithService('Correos Corporativos')" class="text-xs font-semibold text-gray-500 hover:text-black transition-colors">
-                            Cotizar
-                        </button>
                     </div>
-                </div>
+                </article>
 
             </div>
 
@@ -794,11 +1026,10 @@
                 
                 <!-- Left: Studio Desk Photo / Workspace Artwork (col-span 6) -->
                 <div class="lg:col-span-6 flex justify-center lg:justify-start">
-                    <div class="relative w-full max-w-[520px]">
-                        <img src="assets/images/about-workspace.png" 
-                             alt="AxSoft SYSTEM - Equipo y Espacio Creativo" 
-                             class="w-full h-auto object-contain filter drop-shadow-sm select-none"
-                             onerror="this.src='assets/images/nosotros.png'">
+                    <div class="relative w-full max-w-[560px]">
+                        <img src="assets/images/about-axsoft-team.jpg" 
+                             alt="Equipo de desarrollo y diseño web de AxSoft SYSTEM" 
+                             class="w-full h-auto rounded-[24px] shadow-[0_24px_60px_rgba(15,23,42,0.10)] object-cover select-none">
                     </div>
                 </div>
 
@@ -818,8 +1049,11 @@
                     <!-- Misión & Visión Mini Cards -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                         <div class="p-4 rounded-xl bg-gray-50 border border-gray-100">
-                            <div class="flex items-center gap-2 mb-1.5 text-[#047857] font-bold text-xs uppercase tracking-wide">
-                                <i data-lucide="target" class="w-4 h-4"></i>
+                            <div class="flex items-center gap-2 mb-1.5 text-[#0f172a] font-bold text-xs uppercase tracking-wide">
+                                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="w-4 h-4 shrink-0">
+                                    <circle cx="10" cy="10" r="7" stroke="#0f172a" stroke-width="1.5"/>
+                                    <circle cx="10" cy="10" r="3" fill="#00e599" fill-opacity="0.4" stroke="#047857" stroke-width="1.4"/>
+                                </svg>
                                 <span>Misión</span>
                             </div>
                             <p class="text-xs text-gray-600 leading-relaxed">
@@ -827,8 +1061,11 @@
                             </p>
                         </div>
                         <div class="p-4 rounded-xl bg-gray-50 border border-gray-100">
-                            <div class="flex items-center gap-2 mb-1.5 text-[#047857] font-bold text-xs uppercase tracking-wide">
-                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            <div class="flex items-center gap-2 mb-1.5 text-[#0f172a] font-bold text-xs uppercase tracking-wide">
+                                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="w-4 h-4 shrink-0">
+                                    <path d="M2.5 10s3-5 7.5-5 7.5 5 7.5 5-3 5-7.5 5-7.5-5-7.5-5z" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+                                    <circle cx="10" cy="10" r="2.5" fill="#00e599" fill-opacity="0.45" stroke="#047857" stroke-width="1.4"/>
+                                </svg>
                                 <span>Visión</span>
                             </div>
                             <p class="text-xs text-gray-600 leading-relaxed">
@@ -885,7 +1122,7 @@
             </p>
 
             <!-- Client Logos Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-6 items-center justify-center">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-5 items-center justify-center">
                 
                 <div class="bg-white rounded-xl p-4 flex items-center justify-center h-24 hover:scale-105 transition-transform duration-300 shadow-sm">
                     <img src="assets/images/liceo.png" alt="Colegio Liceo" class="max-h-14 max-w-full object-contain">
@@ -908,15 +1145,15 @@
                 </div>
 
                 <div class="bg-white rounded-xl p-4 flex items-center justify-center h-24 hover:scale-105 transition-transform duration-300 shadow-sm">
-                    <img src="assets/images/essence.png" alt="Essence" class="max-h-14 max-w-full object-contain">
-                </div>
-
-                <div class="bg-white rounded-xl p-4 flex items-center justify-center h-24 hover:scale-105 transition-transform duration-300 shadow-sm">
-                    <img src="assets/images/gasfiservis.png" alt="Gasfiservis" class="max-h-14 max-w-full object-contain">
-                </div>
-
-                <div class="bg-white rounded-xl p-4 flex items-center justify-center h-24 hover:scale-105 transition-transform duration-300 shadow-sm">
                     <img src="assets/images/logo_zurhvac.png" alt="Zurhvac" class="max-h-14 max-w-full object-contain">
+                </div>
+
+                <div class="bg-white rounded-xl p-3 flex items-center justify-center h-24 hover:scale-105 transition-transform duration-300 shadow-sm">
+                    <img src="assets/images/logo_voladizo.svg" alt="Voladizo - Diseño y Construcción" class="max-h-14 max-w-full object-contain">
+                </div>
+
+                <div class="bg-white rounded-xl p-4 flex items-center justify-center h-24 hover:scale-105 transition-transform duration-300 shadow-sm">
+                    <img src="assets/images/logo_siasac.png" alt="SIASAC" class="max-h-14 max-w-full object-contain">
                 </div>
 
             </div>
@@ -1071,85 +1308,87 @@
                 </div>
             </div>
 
-            <!-- 6 Features Grid (2 Rows x 3 Cols) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+            <!-- 6 Features Grid (2 Rows x 3 Cols, sin marcos — estilo editorial limpio) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
                 
                 <!-- Feature 1: Custom Solutions -->
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
-                        <i data-lucide="layout-grid" class="w-5 h-5 stroke-[2]"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold text-white mb-1">Soluciones a Medida</h3>
-                        <p class="text-sm text-gray-300 leading-relaxed">
-                            Diseñadas según las necesidades únicas de tu negocio.
-                        </p>
-                    </div>
+                <div class="border-t border-white/10 pt-6">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-6 h-6 mb-4">
+                        <rect x="3.5" y="3.5" width="7" height="7" rx="1.8" stroke="#e2e8f0" stroke-width="1.5"/>
+                        <rect x="13.5" y="3.5" width="7" height="7" rx="1.8" fill="#00e599" fill-opacity="0.28" stroke="#00e599" stroke-width="1.5"/>
+                        <rect x="3.5" y="13.5" width="7" height="7" rx="1.8" stroke="#e2e8f0" stroke-width="1.5"/>
+                        <rect x="13.5" y="13.5" width="7" height="7" rx="1.8" stroke="#e2e8f0" stroke-width="1.5"/>
+                    </svg>
+                    <h3 class="text-base font-bold text-white mb-1.5">Soluciones a Medida</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Diseñadas según las necesidades únicas de tu negocio.
+                    </p>
                 </div>
 
                 <!-- Feature 2: Modern Technology -->
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
-                        <i data-lucide="cpu" class="w-5 h-5 stroke-[2]"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold text-white mb-1">Tecnología Moderna</h3>
-                        <p class="text-sm text-gray-300 leading-relaxed">
-                            Plataformas rápidas, escalables y preparadas para el futuro.
-                        </p>
-                    </div>
+                <div class="border-t border-white/10 pt-6">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-6 h-6 mb-4">
+                        <path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8 12 3.5z" fill="#00e599" fill-opacity="0.26" stroke="#00e599" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M3.5 12.2l8.5 4.5 8.5-4.5" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.5 16.2l8.5 4.5 8.5-4.5" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3 class="text-base font-bold text-white mb-1.5">Tecnología Moderna</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Plataformas rápidas, escalables y preparadas para el futuro.
+                    </p>
                 </div>
 
                 <!-- Feature 3: On-Time Delivery -->
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
-                        <i data-lucide="clock" class="w-5 h-5 stroke-[2]"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold text-white mb-1">Entregas Puntuales</h3>
-                        <p class="text-sm text-gray-300 leading-relaxed">
-                            Cumplimiento estricto de cronogramas y compromisos.
-                        </p>
-                    </div>
+                <div class="border-t border-white/10 pt-6">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-6 h-6 mb-4">
+                        <circle cx="12" cy="12" r="8.5" stroke="#e2e8f0" stroke-width="1.5"/>
+                        <path d="M12 7.5V12l3.2 2" stroke="#00e599" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="1.4" fill="#00e599"/>
+                    </svg>
+                    <h3 class="text-base font-bold text-white mb-1.5">Entregas Puntuales</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Cumplimiento estricto de cronogramas y compromisos.
+                    </p>
                 </div>
 
                 <!-- Feature 4: Dedicated Support -->
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
-                        <i data-lucide="headphones" class="w-5 h-5 stroke-[2]"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold text-white mb-1">Soporte Dedicado</h3>
-                        <p class="text-sm text-gray-300 leading-relaxed">
-                            Acompañamiento continuo y asesoría técnica personalizada.
-                        </p>
-                    </div>
+                <div class="border-t border-white/10 pt-6">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-6 h-6 mb-4">
+                        <path d="M4.5 12a7.5 7.5 0 0115 0" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"/>
+                        <rect x="3.5" y="12" width="3.5" height="6" rx="1.5" fill="#00e599" fill-opacity="0.28" stroke="#00e599" stroke-width="1.4"/>
+                        <rect x="17" y="12" width="3.5" height="6" rx="1.5" fill="#00e599" fill-opacity="0.28" stroke="#00e599" stroke-width="1.4"/>
+                        <path d="M19 18v1a2 2 0 01-2 2h-3" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <h3 class="text-base font-bold text-white mb-1.5">Soporte Dedicado</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Acompañamiento continuo y asesoría técnica personalizada.
+                    </p>
                 </div>
 
                 <!-- Feature 5: SEO Optimized -->
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
-                        <i data-lucide="search" class="w-5 h-5 stroke-[2]"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold text-white mb-1">Optimización SEO</h3>
-                        <p class="text-sm text-gray-300 leading-relaxed">
-                            Estructura optimizada para un alto posicionamiento en Google.
-                        </p>
-                    </div>
+                <div class="border-t border-white/10 pt-6">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-6 h-6 mb-4">
+                        <circle cx="10.5" cy="10.5" r="6.5" fill="#00e599" fill-opacity="0.16" stroke="#e2e8f0" stroke-width="1.5"/>
+                        <path d="M15.5 15.5L20 20" stroke="#e2e8f0" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M8 12l1.8-2 1.6 1.2 2.2-2.7" stroke="#00e599" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3 class="text-base font-bold text-white mb-1.5">Optimización SEO</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Estructura optimizada para un alto posicionamiento en Google.
+                    </p>
                 </div>
 
                 <!-- Feature 6: Result Driven -->
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full border border-mint/40 bg-mint/10 text-mint flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,229,153,0.22)]">
-                        <i data-lucide="target" class="w-5 h-5 stroke-[2]"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold text-white mb-1">Enfoque en Resultados</h3>
-                        <p class="text-sm text-gray-300 leading-relaxed">
-                            Tu crecimiento comercial y retorno de inversión son nuestra meta.
-                        </p>
-                    </div>
+                <div class="border-t border-white/10 pt-6">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-6 h-6 mb-4">
+                        <circle cx="12" cy="12" r="8.5" stroke="#e2e8f0" stroke-width="1.5"/>
+                        <circle cx="12" cy="12" r="4.5" fill="#00e599" fill-opacity="0.24" stroke="#00e599" stroke-width="1.4"/>
+                        <circle cx="12" cy="12" r="1.5" fill="#00e599"/>
+                    </svg>
+                    <h3 class="text-base font-bold text-white mb-1.5">Enfoque en Resultados</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Tu crecimiento comercial y retorno de inversión son nuestra meta.
+                    </p>
                 </div>
 
             </div>
@@ -1416,8 +1655,9 @@
 
 
     <!-- ========================================================================= -->
-    <!-- SECTION: FROM OUR BLOG (Crisp White Background) -->
+    <!-- SECTION: FROM OUR BLOG (Comentado temporalmente) -->
     <!-- ========================================================================= -->
+    <?php /*
     <section id="blog" class="py-24 md:py-28 bg-[#ffffff] text-gray-950">
         <div class="max-w-[1300px] mx-auto px-6 lg:px-12">
             
@@ -1442,68 +1682,153 @@
                 </div>
             </div>
 
-            <!-- 3 Blog Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- 4 Blog Cards (2x2 Bento con muescas cóncavas estilo referencia) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8">
                 
-                <!-- Blog Card 1 -->
-                <article class="group bg-[#fbfcfd] border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="aspect-[16/10] bg-gray-900 overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="El Futuro del Desarrollo Web" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="p-6">
-                            <span class="text-xs font-semibold text-gray-500 block mb-2">12 Mayo, 2026</span>
-                            <h3 class="text-lg font-bold text-[#0f172a] group-hover:text-[#047857] transition-colors leading-snug">
-                                El Futuro del Desarrollo Web y la Inteligencia Artificial en 2026
-                            </h3>
+                <!-- Blog Card 1: Diseño Web & IA -->
+                <article class="relative rounded-tl-none rounded-tr-[26px] rounded-bl-[26px] rounded-br-none overflow-hidden bg-[#06110f] aspect-[16/10] sm:aspect-[16/9.4] shadow-[0_14px_38px_rgba(15,23,42,0.08)] group">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1000&q=80" alt="El Futuro del Desarrollo Web y la IA en 2026" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06110f]/90 via-[#06110f]/35 to-[#06110f]/10"></div>
+
+                    <!-- Top-Left Cutout Title Tab -->
+                    <div class="blog-tab-notch">
+                        <span class="text-base sm:text-[20px] font-extrabold text-[#0f172a] tracking-tight leading-none block">
+                            Diseño Web &amp; IA
+                        </span>
+                    </div>
+
+                    <!-- Bottom-Left Headline + Frosted Pills -->
+                    <div class="absolute left-5 bottom-5 z-10 max-w-[58%] space-y-2.5">
+                        <h3 class="text-sm sm:text-base font-bold text-white leading-snug drop-shadow-sm">
+                            El Futuro del Desarrollo Web y la Inteligencia Artificial en 2026
+                        </h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] font-semibold shadow-sm">Web</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] font-semibold shadow-sm">Responsive</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] font-semibold shadow-sm">SEO</span>
                         </div>
                     </div>
-                    <div class="px-6 pb-6">
-                        <a href="#blog" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857] hover:text-[#065f46] transition-colors">
-                            <span>Leer Más</span>
-                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+
+                    <!-- Bottom-Right Cutout Action Button -->
+                    <div class="blog-cta-notch">
+                        <a href="paginas-web.php" class="inline-flex items-center gap-1.5 group/btn">
+                            <span class="px-4 sm:px-5 py-2.5 rounded-full bg-[#06110f] group-hover/btn:bg-[#047857] text-white text-xs sm:text-[13px] font-bold transition-colors">
+                                Leer Más
+                            </span>
+                            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-mint group-hover/btn:bg-mint-dark text-[#06110f] flex items-center justify-center transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+                            </span>
                         </a>
                     </div>
                 </article>
 
-                <!-- Blog Card 2 -->
-                <article class="group bg-[#fbfcfd] border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="aspect-[16/10] bg-gray-900 overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=800&q=80" alt="Por que una Tienda Virtual Aumenta Ventas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="p-6">
-                            <span class="text-xs font-semibold text-gray-500 block mb-2">28 Abril, 2026</span>
-                            <h3 class="text-lg font-bold text-[#0f172a] group-hover:text-[#047857] transition-colors leading-snug">
-                                ¿Por qué una Tienda Virtual Aumenta las Ventas de tu Empresa?
-                            </h3>
+                <!-- Blog Card 2: Tiendas Virtuales -->
+                <article class="relative rounded-tl-none rounded-tr-[26px] rounded-bl-[26px] rounded-br-none overflow-hidden bg-[#06110f] aspect-[16/10] sm:aspect-[16/9.4] shadow-[0_14px_38px_rgba(15,23,42,0.08)] group">
+                    <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1000&q=80" alt="Por qué una Tienda Virtual Aumenta tus Ventas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06110f]/90 via-[#06110f]/35 to-[#06110f]/10"></div>
+
+                    <!-- Top-Left Cutout Title Tab -->
+                    <div class="blog-tab-notch">
+                        <span class="text-base sm:text-[20px] font-extrabold text-[#0f172a] tracking-tight leading-none block">
+                            Comercio Digital
+                        </span>
+                    </div>
+
+                    <!-- Bottom-Left Headline + Frosted Pills -->
+                    <div class="absolute left-5 bottom-5 z-10 max-w-[58%] space-y-2.5">
+                        <h3 class="text-sm sm:text-base font-bold text-white leading-snug drop-shadow-sm">
+                            ¿Por qué una Tienda Virtual Aumenta las Ventas de tu Empresa?
+                        </h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] font-semibold shadow-sm">E-Commerce</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] font-semibold shadow-sm">Yape &amp; Plin</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] font-semibold shadow-sm">24/7</span>
                         </div>
                     </div>
-                    <div class="px-6 pb-6">
-                        <a href="#blog" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857] hover:text-[#065f46] transition-colors">
-                            <span>Leer Más</span>
-                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+
+                    <!-- Bottom-Right Cutout Action Button -->
+                    <div class="blog-cta-notch">
+                        <a href="tiendas-virtuales.php" class="inline-flex items-center gap-1.5 group/btn">
+                            <span class="px-4 sm:px-5 py-2.5 rounded-full bg-[#06110f] group-hover/btn:bg-[#047857] text-white text-xs sm:text-[13px] font-bold transition-colors">
+                                Leer Más
+                            </span>
+                            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-mint group-hover/btn:bg-mint-dark text-[#06110f] flex items-center justify-center transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+                            </span>
                         </a>
                     </div>
                 </article>
 
-                <!-- Blog Card 3 -->
-                <article class="group bg-[#fbfcfd] border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="aspect-[16/10] bg-gray-900 overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Claves para Elegir Facturación SUNAT" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="p-6">
-                            <span class="text-xs font-semibold text-gray-500 block mb-2">15 Abril, 2026</span>
-                            <h3 class="text-lg font-bold text-[#0f172a] group-hover:text-[#047857] transition-colors leading-snug">
-                                Claves para Elegir tu Sistema de Facturación Electrónica SUNAT
-                            </h3>
+                <!-- Blog Card 3: Facturación SUNAT -->
+                <article class="relative rounded-tl-none rounded-tr-[26px] rounded-bl-[26px] rounded-br-none overflow-hidden bg-[#06110f] aspect-[16/10] sm:aspect-[16/9.4] shadow-[0_14px_38px_rgba(15,23,42,0.08)] group">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80" alt="Claves para Elegir Facturación Electrónica SUNAT" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06110f]/90 via-[#06110f]/35 to-[#06110f]/10"></div>
+
+                    <!-- Top-Left Cutout Title Tab -->
+                    <div class="blog-tab-notch">
+                        <span class="text-base sm:text-[20px] font-extrabold text-[#0f172a] tracking-tight leading-none block">
+                            Facturación SUNAT
+                        </span>
+                    </div>
+
+                    <!-- Bottom-Left Headline + Frosted Pills -->
+                    <div class="absolute left-5 bottom-5 z-10 max-w-[58%] space-y-2.5">
+                        <h3 class="text-sm sm:text-base font-bold text-white leading-snug drop-shadow-sm">
+                            Claves para Elegir tu Sistema de Facturación Electrónica SUNAT
+                        </h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] font-semibold shadow-sm">SUNAT</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] font-semibold shadow-sm">Boletas &amp; Facturas</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] font-semibold shadow-sm">Nube</span>
                         </div>
                     </div>
-                    <div class="px-6 pb-6">
-                        <a href="#blog" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857] hover:text-[#065f46] transition-colors">
-                            <span>Leer Más</span>
-                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+
+                    <!-- Bottom-Right Cutout Action Button -->
+                    <div class="blog-cta-notch">
+                        <a href="facturacion-electronica.php" class="inline-flex items-center gap-1.5 group/btn">
+                            <span class="px-4 sm:px-5 py-2.5 rounded-full bg-[#06110f] group-hover/btn:bg-[#047857] text-white text-xs sm:text-[13px] font-bold transition-colors">
+                                Leer Más
+                            </span>
+                            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-mint group-hover/btn:bg-mint-dark text-[#06110f] flex items-center justify-center transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+                            </span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Blog Card 4: Correos Corporativos & Seguridad -->
+                <article class="relative rounded-tl-none rounded-tr-[26px] rounded-bl-[26px] rounded-br-none overflow-hidden bg-[#06110f] aspect-[16/10] sm:aspect-[16/9.4] shadow-[0_14px_38px_rgba(15,23,42,0.08)] group">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=80" alt="Correos Corporativos con tu Propio Dominio" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06110f]/90 via-[#06110f]/35 to-[#06110f]/10"></div>
+
+                    <!-- Top-Left Cutout Title Tab -->
+                    <div class="blog-tab-notch">
+                        <span class="text-base sm:text-[20px] font-extrabold text-[#0f172a] tracking-tight leading-none block">
+                            Correos &amp; Seguridad
+                        </span>
+                    </div>
+
+                    <!-- Bottom-Left Headline + Frosted Pills -->
+                    <div class="absolute left-5 bottom-5 z-10 max-w-[58%] space-y-2.5">
+                        <h3 class="text-sm sm:text-base font-bold text-white leading-snug drop-shadow-sm">
+                            Por qué Dejar los Correos Gratuitos y Usar tu Propio Dominio
+                        </h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] font-semibold shadow-sm">@tuempresa.pe</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] font-semibold shadow-sm">Antispam</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-[#0f172a] text-[11px] font-semibold shadow-sm">SSL</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom-Right Cutout Action Button -->
+                    <div class="blog-cta-notch">
+                        <a href="correos-corporativos.php" class="inline-flex items-center gap-1.5 group/btn">
+                            <span class="px-4 sm:px-5 py-2.5 rounded-full bg-[#06110f] group-hover/btn:bg-[#047857] text-white text-xs sm:text-[13px] font-bold transition-colors">
+                                Leer Más
+                            </span>
+                            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-mint group-hover/btn:bg-mint-dark text-[#06110f] flex items-center justify-center transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+                            </span>
                         </a>
                     </div>
                 </article>
@@ -1511,6 +1836,7 @@
             </div>
         </div>
     </section>
+    */ ?>
 
 
     <!-- ========================================================================= -->
@@ -1586,20 +1912,22 @@
                 <div class="lg:col-span-5 bg-white/[0.04] border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-md space-y-5">
                     <h3 class="text-lg font-bold text-white mb-2">Información de Contacto</h3>
                     
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-mint/10 text-mint flex items-center justify-center shrink-0">
-                            <i data-lucide="map-pin" class="w-5 h-5"></i>
-                        </div>
+                    <div class="flex items-start gap-3.5">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-5 h-5 shrink-0 mt-0.5">
+                            <path d="M12 21s6.5-5.5 6.5-11a6.5 6.5 0 10-13 0c0 5.5 6.5 11 6.5 11z" stroke="#e2e8f0" stroke-width="1.6" stroke-linejoin="round"/>
+                            <circle cx="12" cy="10" r="2.4" fill="#00e599" fill-opacity="0.35" stroke="#00e599" stroke-width="1.5"/>
+                        </svg>
                         <div>
                             <span class="text-xs text-gray-400 block">Ubicación</span>
                             <span class="text-sm font-semibold text-white">Av. Francia 1057 - La Victoria, Lima, Perú</span>
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-mint/10 text-mint flex items-center justify-center shrink-0">
-                            <i data-lucide="phone" class="w-5 h-5"></i>
-                        </div>
+                    <div class="flex items-start gap-3.5">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-5 h-5 shrink-0 mt-0.5">
+                            <path d="M6.5 4.5h3l1.3 3.5-1.8 1.5a11 11 0 005.5 5.5l1.5-1.8 3.5 1.3v3a1.8 1.8 0 01-2 1.8C10 18.8 5.2 14 4.7 6.5a1.8 1.8 0 011.8-2z" fill="#00e599" fill-opacity="0.2" stroke="#e2e8f0" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M14.5 5.5a4 4 0 014 4" stroke="#00e599" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
                         <div>
                             <span class="text-xs text-gray-400 block">WhatsApp &amp; Central</span>
                             <a href="https://wa.me/51957399289" target="_blank" class="text-sm font-semibold text-mint hover:underline">
@@ -1608,10 +1936,12 @@
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-mint/10 text-mint flex items-center justify-center shrink-0">
-                            <i data-lucide="mail" class="w-5 h-5"></i>
-                        </div>
+                    <div class="flex items-start gap-3.5">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-5 h-5 shrink-0 mt-0.5">
+                            <rect x="3.5" y="5.5" width="17" height="13" rx="2.2" stroke="#e2e8f0" stroke-width="1.6"/>
+                            <path d="M4.5 7.5L12 12.5l7.5-5" fill="#00e599" fill-opacity="0.22"/>
+                            <path d="M4.5 7.5L12 12.5l7.5-5" stroke="#00e599" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
                         <div>
                             <span class="text-xs text-gray-400 block">Correo Electrónico</span>
                             <a href="mailto:ventas@axsoft.net.pe" class="text-sm font-semibold text-white hover:text-mint transition-colors">
@@ -1882,9 +2212,9 @@
                 const src = [[0, 0], [sw, 0], [sw, sh], [0, sh]];
                 const dst = [
                     [bw * 0.352, bh * 0.343], // sup-izq
-                    [bw * 0.663, bh * 0.356], // sup-der
+                    [bw * 0.663, bh * 0.365], // sup-der
                     [bw * 0.642, bh * 0.586], // inf-der
-                    [bw * 0.329, bh * 0.548]  // inf-izq
+                    [bw * 0.329, bh * 0.540]  // inf-izq
                 ];
 
                 const A = [];

@@ -21,12 +21,12 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         <!-- Desktop Navigation Links -->
         <nav class="hidden lg:flex items-center gap-7 xl:gap-8 text-[14px] font-medium text-gray-300">
             <!-- Services Dropdown (Same everywhere) -->
-            <div class="relative group py-2">
-                <a href="index.php#services" class="<?= in_array($currentPage, ['paginas-web.php', 'tiendas-virtuales.php', 'facturacion-electronica.php', 'correos-corporativos.php']) ? 'text-mint' : 'hover:text-white' ?> transition-colors inline-flex items-center gap-1 group-hover:text-mint">
+            <div class="relative group py-2" id="services-dropdown">
+                <button type="button" id="services-dropdown-btn" aria-haspopup="true" aria-expanded="false" class="<?= in_array($currentPage, ['paginas-web.php', 'tiendas-virtuales.php', 'facturacion-electronica.php', 'correos-corporativos.php']) ? 'text-mint' : 'hover:text-white' ?> transition-colors inline-flex items-center gap-1 group-hover:text-mint cursor-pointer focus:outline-none">
                     <span>Servicios</span>
                     <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-hover:rotate-180"></i>
-                </a>
-                <div class="absolute top-full left-0 w-64 pt-2 hidden group-hover:block group-focus-within:block">
+                </button>
+                <div id="services-dropdown-menu" class="absolute top-full left-0 w-64 pt-2 hidden group-hover:block group-focus-within:block">
                     <div class="bg-[#0b161b] border border-white/10 rounded-2xl p-2.5 shadow-2xl backdrop-blur-xl space-y-1">
                         <a href="paginas-web.php" class="flex items-center gap-3 p-2 rounded-xl <?= ($currentPage === 'paginas-web.php') ? 'bg-white/10 text-mint' : 'hover:bg-white/5' ?> transition-colors">
                             <div class="w-8 h-8 rounded-lg bg-[#e6fbf4] text-[#00b87a] flex items-center justify-center shrink-0">
@@ -141,5 +141,20 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     const navBtn = document.getElementById('mobile-menu-btn');
     if (navBtn) {
         navBtn.addEventListener('click', function () { toggleMobileMenu(); });
+    }
+    const srvBtn = document.getElementById('services-dropdown-btn');
+    const srvMenu = document.getElementById('services-dropdown-menu');
+    if (srvBtn && srvMenu) {
+        srvBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = srvMenu.classList.toggle('!block');
+            srvBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        document.addEventListener('click', function (e) {
+            if (!srvMenu.contains(e.target) && e.target !== srvBtn) {
+                srvMenu.classList.remove('!block');
+                srvBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
     }
 </script>
